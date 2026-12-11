@@ -163,3 +163,21 @@ Growth to distance 5 and the second H_XY check; decomposing the controlled-H_XY 
 
 ## References
 Bravyi and Kitaev, "Universal quantum computation with ideal Clifford gates and noisy ancillas" (2005); Litinski, "Magic state distillation: not as costly as you think" (2019); Gidney, Shutty and Jones, "Magic state cultivation: growing T states as cheap as CNOT gates" (arXiv:2409.17595, 2024).
+
+## Exact reproduction of a published cultivation number
+
+`magic15/published.py` is an exact state-vector simulator for Stim circuits in which the S-proxy
+gates are replaced by real T / T† gates (noiseless output: acceptance 1, infidelity 0). It is validated
+against Stim on the S-proxy circuit (all 2444 single faults and 2500 random fault pairs, 0 mismatches).
+
+Applied to the d=3 cultivation circuit of Gidney–Shutty–Jones (circuit generated with their `make_circuits`,
+p = 0.001, unitary injection; copied to `testdata/`, Apache-2.0, attribution to the original authors):
+
+* first order: c1 = 0 exactly (fault distance 2);
+* second order, summed exactly over all 205,842 candidate fault pairs (pairs outside an exact GF(2)
+  necessary condition provably contribute nothing; spot-checked on 4000 excluded pairs):
+  **c2 = 0.42666666666 = 32/75**, matching the leading term 32/75 · x² of Wan & Zapirain
+  (arXiv:2609.18922). Run with `scripts/reproduce_published_d3.py` (about 26 min on 2 cores).
+
+This is an independent reproduction of a published coefficient, not a new result. The coherent-error
+study above has not yet been repeated on this circuit.

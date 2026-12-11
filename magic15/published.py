@@ -88,9 +88,10 @@ class Sim:
         self.ops, self.dets, self.nrec, self.obs = parse(path, t_gates)
         self.det_at = {}                                           # record index -> detectors that complete there
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
-        self.phase = {"T": OMEGA * np.exp(1j * t_err[0]), "TD": np.conj(OMEGA) * np.exp(1j * t_err[1]), "S": 1j, "S_DAG": -1j}
+        self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}
         self.mpp_index = next(i for i, o in enumerate(self.ops) if o[0] == "MPP")
-        self.ideal = None; self.ideal = self._ideal()
+        self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
+        self.phase["T"] = OMEGA * np.exp(1j * t_err[0]); self.phase["TD"] = np.conj(OMEGA) * np.exp(1j * t_err[1])
 
     # ---- gates on a flat state of shape (2**NQ,)
     @staticmethod
@@ -127,7 +128,9 @@ class Sim:
                             if code: self._pauli(psi, code, q)
                 elif k == "CX": self._cx(psi, o[1], o[2])
                 elif k == "H": self._h(psi, o[1])
-                elif k in ("T", "TD", "S", "S_DAG"): self._v(psi, o[1])[:, 1, :] *= self.phase[k]
+                elif k in ("T", "TD", "S", "S_DAG"):
+                    self._v(psi, o[1])[:, 1, :] *= self.phase[k]
+                    if i in self.zins: self._pauli(psi, 3, o[1])        # twirl Z fault inserted after this T/T-dagger gate
                 elif k in ("R", "M"):
                     q = o[1]; v = self._v(psi, q); m1 = float(np.vdot(v[:, 1, :], v[:, 1, :]).real); m0 = float(np.vdot(v[:, 0, :], v[:, 0, :]).real)
                     outs = [b for b, m in ((0, m0), (1, m1)) if m > 1e-13]

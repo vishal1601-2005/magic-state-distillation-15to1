@@ -181,3 +181,23 @@ p = 0.001, unitary injection; copied to `testdata/`, Apache-2.0, attribution to 
 
 This is an independent reproduction of a published coefficient, not a new result. The coherent-error
 study above has not yet been repeated on this circuit.
+
+## Coherent T-gate error vs its Pauli twirl on the published circuit
+
+Every T / T† in the published d=3 circuit is given a Z-rotation error δ (`scripts/published_coherent.py`,
+`published_twirl.py`; exact, no sampling). Twirl model: a Z fault with q = sin²(δ/2) after each T/T†.
+
+| | δ=0.02 | δ=0.05 | δ=0.10 |
+|---|---|---|---|
+| coherent floor at p=0 (per accepted) | 1.2e-9 | 2.9e-7 | 1.8e-5 (≈19·δ⁶) |
+| twirl-model floor at p=0 | 3.5e-11 | 8.6e-9 | 5.5e-7 |
+| coherent first-order term c1 (coefficient of p) | 1.1e-5 | 4.7e-4 | 9.0e-3 (≈72–90·δ⁴) |
+| twirl c1 (p·q coupling c_pq) | 0 | 0 | 0 |
+
+* Same-sign errors and "T† is the exact inverse of T" give identical numbers (a conjugation symmetry of this circuit).
+* The twirl underestimates the p=0 floor ~33× (same δ⁶ scaling, so the gap is a constant factor) and misses the
+  first-order-in-p term entirely: c1 = 0 for the ideal circuit (fault distance 2), but coherent errors make it nonzero.
+* At p = 1e-3 the coherent floor equals the ideal logical error 8.98e-7 at δ ≈ 0.06 rad; the twirl would put that at ≈0.11 rad.
+* Limits: uniform δ on all 15 gates, Pauli noise only, c1 summed over single faults at fixed δ; the twirl's own p·q² term and
+  second-order-in-p coherent terms were not computed. Novelty relative to arXiv:2603.18457 (S-proxy, coherent two-qubit
+  errors) and the fault-distance papers is unconfirmed; I have not searched exhaustively.

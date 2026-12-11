@@ -201,3 +201,22 @@ Every T / T† in the published d=3 circuit is given a Z-rotation error δ (`scr
 * Limits: uniform δ on all 15 gates, Pauli noise only, c1 summed over single faults at fixed δ; the twirl's own p·q² term and
   second-order-in-p coherent terms were not computed. Novelty relative to arXiv:2603.18457 (S-proxy, coherent two-qubit
   errors) and the fault-distance papers is unconfirmed; I have not searched exhaustively.
+
+## Coherent two-qubit gate error: real-T circuit vs S proxy (exact, one angle)
+
+Every CX of the published d=3 circuit (CX = H·CZ·H) gets the CZ-native over-rotation exp(−iθ/2·Z_c X_t), θ = 0.05
+(`scripts/published_zz.py`, `published_zz.json`). Twirl model: a Z_c X_t fault with q = sin²(θ/2) after every CX.
+c1 is summed over the 489 single faults that are accepted on their own, on both sides.
+
+| θ = 0.05 | S proxy | real T |
+|---|---|---|
+| coherent floor at p=0 | 5.9e-11 | 4.3e-11 |
+| coherent first-order coefficient c1 | 8.3e-9 | 6.0e-9 |
+| twirl: faults up to 3, p·q coupling | 0 / 0 | 0 / 0 |
+
+* At this angle the coherent two-qubit error is tiny: c1·p at p=1e-3 is ~6e-12, versus the ideal 9e-7. This does **not**
+  reproduce the order-of-magnitude damage reported by Hines et al. (arXiv:2603.18457); their setting differs (S proxy, CZ/ZZ errors,
+  other angles and circuit context), and I tested one angle only. Real T and S proxy behave alike here.
+* Twirl is exactly zero through three faults and in c_pq, so it predicts essentially nothing, but the coherent floor (~5e-11) is
+  below what four-fault twirl terms (not computed) could give, so no twirl-vs-coherent ratio is claimed for this error type.
+* Not computed: larger angles, other angles, detected-on-their-own faults, d=5 (42 qubits is beyond this simulator).

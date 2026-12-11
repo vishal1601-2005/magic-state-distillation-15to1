@@ -90,7 +90,7 @@ class Sim:
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
         self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}
         self.mpp_index = next(i for i, o in enumerate(self.ops) if o[0] == "MPP")
-        self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
+        self.eps = 1e-13; self.zz = 0.0; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
         self.phase["T"] = OMEGA * np.exp(1j * t_err[0]); self.phase["TD"] = np.conj(OMEGA) * np.exp(1j * t_err[1])
 
     # ---- gates on a flat state of shape (2**NQ,)
@@ -101,6 +101,13 @@ class Sim:
         if code == 1: t = v[:, 0, :].copy(); v[:, 0, :] = v[:, 1, :]; v[:, 1, :] = t
         elif code == 3: v[:, 1, :] *= -1
         elif code == 2: t = v[:, 0, :].copy(); v[:, 0, :] = -1j * v[:, 1, :]; v[:, 1, :] = 1j * t
+    def _zx_rot(self, psi, c, t, th):
+        self._h(psi, t)
+        key = (c, t)
+        if not hasattr(self, "_zzpar"): self._zzpar = {}
+        if key not in self._zzpar:
+            idx = np.arange(2 ** NQ); self._zzpar[key] = 1 - 2 * (((idx >> (NQ - 1 - c)) ^ (idx >> (NQ - 1 - t))) & 1)
+        psi *= np.exp(-0.5j * th * self._zzpar[key]); self._h(psi, t)
     def _cx(self, psi, c, t):
         a, b = min(c, t), max(c, t); v = psi.reshape(2 ** a, 2, 2 ** (b - a - 1), 2, 2 ** (NQ - 1 - b))
         if c < t: tmp = v[:, 1].copy(); v[:, 1, :, 0, :] = tmp[:, :, 1, :]; v[:, 1, :, 1, :] = tmp[:, :, 0, :]
@@ -126,14 +133,17 @@ class Sim:
                     if c is not None:
                         for q, code in zip(o[1], o[2][c]):
                             if code: self._pauli(psi, code, q)
-                elif k == "CX": self._cx(psi, o[1], o[2])
+                elif k == "CX":
+                    self._cx(psi, o[1], o[2])
+                    if self.zz: self._zx_rot(psi, o[1], o[2], self.zz)   # coherent over-rotation exp(-i zz/2 Z_c X_t) of the CZ-native gate
+                    if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 1, o[2])   # twirl of that rotation: Z_c X_t fault
                 elif k == "H": self._h(psi, o[1])
                 elif k in ("T", "TD", "S", "S_DAG"):
                     self._v(psi, o[1])[:, 1, :] *= self.phase[k]
                     if i in self.zins: self._pauli(psi, 3, o[1])        # twirl Z fault inserted after this T/T-dagger gate
                 elif k in ("R", "M"):
                     q = o[1]; v = self._v(psi, q); m1 = float(np.vdot(v[:, 1, :], v[:, 1, :]).real); m0 = float(np.vdot(v[:, 0, :], v[:, 0, :]).real)
-                    outs = [b for b, m in ((0, m0), (1, m1)) if m > 1e-13]
+                    outs = [b for b, m in ((0, m0), (1, m1)) if m > self.eps]
                     branches = []
                     if k == "R" and len(outs) == 2:
                         # reset of a qubit that is unentangled with the rest (e.g. just measured in the X basis): both outcomes leave the SAME state of the

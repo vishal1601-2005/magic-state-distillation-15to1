@@ -18,3 +18,9 @@ def test_coherent_floor_scaling_and_twirl_gap():
         assert c[k]["c1"] > 1e-4                              # first-order term appears
     assert abs(t["cpq"]) < 1e-9                               # twirl has no p*q coupling
     assert c["same_sign_0.05"]["floor"] > 20 * t["floor_twirl"]["0.05"]["infid_per_accepted"]
+
+def test_coherent_two_qubit_error_is_small_and_twirl_blind():
+    z = json.load(open("scripts/published_zz.json"))
+    for k in ("coh_S", "coh_T"):
+        assert 1e-11 < z[k]["floor"] < 1e-9 and z[k]["c1"] * 1e-3 < 1e-9   # negligible next to the ideal 9e-7 at p=1e-3
+    assert z["tw_cpq_S"] == 0.0 and z["tw_cpq_T"] == 0.0

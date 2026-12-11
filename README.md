@@ -5,6 +5,12 @@ undetected error patterns, a Monte Carlo cross-check, and multi-round error/cost
 
 ![figure](fig_distillation.png)
 
+## Highlights of the circuit-level extensions (details and limits in the sections below)
+- **Injection into the d = 3 colour code** (Stim, validated fault-by-fault against a real-|T> state vector): first-order infidelity 0.93 p after a search over encoders and CNOT orders (default circuit: 1.33 p).
+- **First H_XY check** (true-T state vector, controlled-h as T, CNOT, T^dag): the first-order error vanishes; second order 17.8 +- 1.0 p^2 with one check and 1.9 +- 0.4 p^2 with two, at 83% acceptance for p = 1e-3.
+- **Coherent T-gate miscalibration versus its Pauli twirl:** the twirl reproduces the stochastic terms to within a few times but has no p-independent floor; the real floor (about delta^6) sets the calibration requirement, reaching the twirl-predicted infidelity at delta of roughly 0.02 to 0.08 rad depending on p and error type. Novelty is not confirmed against the 2026 literature; see the limits.
+- 27 tests; every simulator is cross-checked against an independent one, and a few estimator errors made on the way (and their fixes) are documented in the text.
+
 ## Model (and what it does not cover)
 - 15 noisy T states, independent Z errors with probability eps (twirled noise).
 - Perfect Clifford gates and measurements in the base results (the toy extension below adds Clifford noise); no circuit-level simulation.
@@ -17,7 +23,7 @@ undetected error patterns, a Monte Carlo cross-check, and multi-round error/cost
 - Example (eps0 = 0.01): round 1 -> 3.6e-5 (17.4 raw T per output), round 2 -> 1.6e-12 (about 262), round 3 -> 1.6e-34 (about 3900).
 
 ## Run
-    pip install numpy matplotlib pytest
+    pip install numpy matplotlib pytest stim scipy
     python -m pytest -q
     PYTHONPATH=. python scripts/make_figures.py
 
@@ -36,6 +42,97 @@ faults and measurement errors, and its floor of exactly p is a property of the m
 the achievable output error; realistic numbers need a circuit-level treatment.
 
 Run: `PYTHONPATH=. python scripts/make_noisy_figure.py` (Windows: `set PYTHONPATH=.` first).
+
+## Extension: circuit-level injection into the distance-3 colour code (Stim)
+`magic15/injection.py` simulates the first stage of magic-state cultivation at the circuit level: a physical |T> is encoded into the 7-qubit colour (Steane) code by a CNOT circuit, then all six stabilisers are measured once with one reused ancilla and shots with any non-trivial syndrome are discarded. Noise: depolarising after every gate, reset flips, measurement flips, and a depolarising fault on the injected qubit.
+
+![injection](fig_injection.png)
+
+**The trick that keeps it in a stabiliser simulator.** T is non-Clifford, but everything after the T state is Clifford and all noise is Pauli, so the circuit is a Pauli channel on the logical qubit plus a syndrome record, both independent of the input state. Stim therefore simulates eigenstate inputs (|+>, |+i>) and the |T> infidelity follows from infidelity = (P[accepted, anticommutes with X-bar] + P[accepted, anticommutes with Y-bar]) / (2 P[accepted]) (Z-bar errors leave fidelity 0 with |T>, X-bar and Y-bar leave 1/2).
+
+**How it was checked.**
+- A direct state-vector simulation with the real non-Clifford |T> (`statevector_check`) agrees with the Stim route, both per fault (all 525 two-qubit Pauli faults at all 35 CNOTs: identical accept/reject and identical infidelity) and in aggregate (tested).
+- The exact first-order coefficients come from fault enumeration through Stim's detector error model, and the Monte Carlo agrees with them at p = 1e-3 (tested).
+- A bug caught on the way: my first metric only asked whether the residual error anticommutes with a logical operator. That counts a detectable weight-1 error left by a late fault as "logical", and the state-vector check disagreed (0.147 vs 0.093). The fix is a noiseless closing stabiliser round as extra post-selection (it stands in for the next stage's first round), so that "accepted" means "in the code space". Every number here uses that definition.
+
+**Results (uniform noise p on every operation).**
+- To first order, infidelity = (2/3) p_inject + (2/3) p2 for a straightforward encoder. Measurement and reset noise do not enter at first order, because they only cause rejections.
+- A hill-climb over the encoder choice and the CNOT order (`scripts/search_injection.py`, exact objective, 84 encoders) cuts the p2 coefficient from 2/3 to 4/15. The searched circuit is `OPTIMISED` in the module. Total infidelity goes from 1.33 p to 0.93 p (1.35e-3 to 0.94e-3 at p = 1e-3) at the same acceptance (94.4%).
+- What remains is dominated by the (2/3) p fault on the injected qubit itself, which no encoder ordering can remove: it is a logical error before any code exists. That is the quantitative reason the cultivation stage has to follow injection.
+
+**Limits.**
+- This is not the optimised unitary-injection circuit of the cultivation paper. The paper's quoted linear coefficient for its circuit is lower than my 4/15 p2, but I could not confirm that its noise model and error definition match mine, so I make no claim of beating or matching it.
+- Only injection plus one round (and the ideal closing round). The H_XY cultivation checks, growth to larger distance and escape are not simulated. The H_XY check outcome depends on the logical state, so the eigenstate-input shortcut stops being valid there; that stage needs the linear-map (Bloch-vector) generalisation or a small state-vector region.
+- No idle noise, no biased or correlated noise. The Pauli-channel argument also requires all noise to be Pauli.
+- Bare-ancilla extraction with no flag qubits; the closing round is noiseless by construction, so the quoted infidelities are optimistic for a real next round.
+
+Run: `PYTHONPATH=. python scripts/search_injection.py p2 2500`, `PYTHONPATH=. python scripts/make_injection_figure.py`.
+
+## Extension: the first H_XY cultivation check at distance 3 (state-vector, real |T>)
+`magic15/cultivation.py` continues the injection pipeline: injection, one stabiliser round, then a check that measures the logical H_XY with a 7-qubit cat state (each cat qubit controls the transversal gate (X-Y)/sqrt2 on one data qubit, cat measured in X, parity must be even), one more stabiliser round, and the noiseless closing round. Post-select on everything.
+
+![cultivation](fig_cultivation.png)
+
+**Why the Stim shortcut had to go.** The check outcome depends on the logical state: a logical X or Y error on |T> is accepted with probability 1/2 and is *projected back to a perfect |T>*, while Z is always rejected. So eigenstate inputs are not enough. The simulator is a 14-qubit state vector (7 data + 7 cat, the stabiliser ancilla reuses a cat qubit) with the true |T>. Small p is reached by subset sampling: all single faults are enumerated exactly (1196 of them) and fault pairs are importance-sampled, with the random cat outcomes sampled.
+
+**Results (uniform noise p, every operation including the controlled-h gates).**
+- First order: **0 of 1196 single faults** leave any infidelity in an accepted shot (injection alone: 0.93 p). The check makes the pipeline fault-distance 2 in this model.
+- Second order: infidelity of accepted states = **14.9 +- 0.7 p^2** (300k sampled pairs). At p = 1e-3 that is about 1.5e-5 (injection alone: 9.3e-4), at acceptance about 0.88 (injection alone: 0.94). At p = 1e-4: 1.5e-7.
+- The price is acceptance: the single-fault rejection coefficient rises from about 57 to about 129.
+
+**How it was checked.**
+- With the check switched off, the new engine reproduces the Stim-verified first-order coefficients exactly (14/15 for all noise, 4/15 for two-qubit noise only; tested).
+- The pair-sampling estimator, with the check off, reproduces Stim's Monte Carlo to within 1% at p = 3e-3 and p = 1e-2 (ratio 0.996 and 0.993).
+- The transversal gate (X-Y)/sqrt2 was confirmed numerically to leave the encoded |T> unchanged with eigenvalue +1 (the other sign gives 0).
+
+**Follow-up: a more realistic gate, and a second check.**
+- Controlled-h decomposed: h = (X-Y)/sqrt2 = T^dag X T, so a cat-controlled h is T on each data qubit, a CNOT from each cat qubit, then T^dag (each gate with its own fault; the noiseless result is identical, tested). The second-order coefficient moves from 14.9 +- 0.7 to **17.8 +- 1.0**; the first-order coefficient stays exactly 0. So the earlier number was not an artefact of the primitive-gate shortcut.
+- Where the remaining errors come from (50k sampled pairs, one check): 75% are one fault in injection/encoding plus one fault on the cat readout (a logical Z error is always rejected, unless a flipped cat measurement hides it). Faults in cat preparation account for only about 13%, so verifying the cat state would help little; a repeated check attacks the dominant term directly.
+- **Two checks: 1.9 +- 0.4 p^2** (240k pairs), about 9 times lower than one check, still exactly 0 at first order. At p = 1e-3: infidelity about 1.9e-6 at acceptance about 0.83 (one decomposed check: 1.8e-5 at 0.87). The residual pairs (rough tally, few events) are a late fault in the check block plus a fault in the final round, partly an artefact of this model ending with a noisy round followed by an ideal closing round; I have not identified a cleaner mechanism.
+- A bug caught on the way: the simulator first XORed all cat outcomes into one parity bit, so a single fault that flipped both checks cancelled and showed a spurious first-order error of 0.78. Parity is now tracked per check (regression test).
+
+**Limits, stated plainly.**
+- Each T, T^dag and CNOT in the check is a noisy primitive gate with an ideal-gate-plus-Pauli-fault model; T gates are assumed available as physical gates on the 7 data qubits (true at this stage, where the code qubits are physical). How the paper implements this check is not something I verified, so no claim of matching its circuit.
+- The cat state is built by a plain CNOT fan-out, unverified, no flag qubits (the tally above says this is not the dominant term, which is not the same as proving it harmless).
+- The closing round is noiseless; only k <= 2 faults are expanded, so the curves are reliable for p <= 1e-3 and drift above that. Acceptance uses the same expansion.
+- Only the d = 3 stage. No growth to d = 5, no escape into a surface code, no decoding of rejected shots, no idle noise, no comparison with the paper's end-to-end figures: no claim to match or beat them.
+
+Run: `PYTHONPATH=. python scripts/cultivation_second_order.py 300000 check` (about 9 minutes on 2 cores; add `decomposed 2` for the decomposed gate with two checks), `scripts/dominant_pairs.py` for the error tally, then `PYTHONPATH=. python scripts/make_cultivation_figure.py`.
+
+## Extension: coherent miscalibration of the check's T gates, versus its Pauli twirl (true-T state vector)
+Fault-distance analyses of cultivation are Pauli-only and assume ideal T gates. The state-vector simulator can give the physical T and T^dag gates inside the check an angle error: `Sim(..., t_err=(dT, dTdag))`. Two error types are studied, both with the controlled-h built as T, CNOT, T^dag on the data qubit:
+- **same-sign Z rotation** (`t_err=(d,-d)`, script mode `matched`): every T and T^dag is followed by the same Z rotation by delta. This is exactly the error that Pauli twirling replaces by a Z fault with probability q = sin^2(delta/2).
+- **angle-scale** (`t_err=(d,d)`, mode `inverse`): T^dag is the exact inverse of the miscalibrated T.
+
+**The Pauli-twirled model (exact enumeration, `scripts/twirl_comparison.py`).** The 28 twirl locations (14 gates x two checks) give no accepted wrong state alone or in pairs (c_q = c_qq = 0, tested); one twirl fault plus one ordinary fault gives coefficient c_pq = 1.00. So the twirl predicts infidelity = q p + 1.93 p^2 and **exactly zero at p = 0**.
+
+**The coherent model has three terms:** a floor independent of p, a first-order term c1(delta) p and a second-order term c2(delta) p^2.
+- **Floor** (noiseless, exact): about 195 delta^6 (same-sign) and 12 delta^6 (angle-scale). Same-sign, two checks: 1.4e-7 / 3.0e-6 / 1.8e-4 at delta = 0.03 / 0.05 / 0.1; angle-scale: 8.9e-9 / 1.9e-7 / 1.2e-5. Each factor 3 in delta gives about 730x, i.e. delta^6. A second check makes the same-sign floor about 16x larger than with one check.
+- **First-order term c1**, adaptive outcome sampling, two seeds (half-difference 1 to 12%): same-sign 8.6e-4 (delta 0.05) and 9.0e-3 (0.1) against the twirl's q = 6.2e-4 and 2.5e-3 (1.4x and 3.6x); angle-scale 8.1e-4 and 3.3e-3 (1.3x at both). At delta = 0.03 same-sign, 3.2e-4 from a fixed-repeat run (1.4x q). So the first-order term is close to the twirl's.
+- **Second-order term c2** (200k sampled pairs, two checks): perfect gates 1.9 +- 0.4; same-sign 1.9 +- 0.4 / 2.5 +- 0.5 / 3.4 +- 0.5 at delta = 0.03 / 0.05 / 0.1 (a modest rise, about 2 sigma at the end); angle-scale at 0.1: 2.0 +- 0.4 (no change). With one check, c2 (17.8 +- 1.0 for perfect gates) did not change at delta = 0.03 or 0.1.
+
+![twirl](fig_twirl.png)
+
+P(accepted) x infidelity, k <= 2 expansion (divide both columns by the acceptance, about 0.8, for per-accepted values):
+
+| error type | delta | p | coherent | twirled | ratio |
+|---|---|---|---|---|---|
+| same-sign | 0.03 | 1e-3 | 2.3e-6 | 2.2e-6 | 1.1x |
+| same-sign | 0.05 | 1e-3 | 6.4e-6 | 2.6e-6 | 2.5x |
+| same-sign | 0.05 | 1e-4 | 3.1e-6 | 8.2e-8 | 38x |
+| same-sign | 0.10 | 1e-3 | 1.9e-4 | 4.4e-6 | 43x |
+| angle-scale | 0.05 | 1e-3 | 2.9e-6 | 2.6e-6 | 1.1x |
+| angle-scale | 0.05 | 1e-4 | 2.9e-7 | 8.2e-8 | 3.6x |
+| angle-scale | 0.10 | 1e-3 | 1.7e-5 | 4.4e-6 | 3.9x |
+| angle-scale | 0.10 | 1e-4 | 1.2e-5 | 2.7e-7 | 46x |
+
+**Finding.** In this model the Pauli twirl reproduces the stochastic terms of a T-gate calibration error to within a few times, but it contains **no p-independent floor**, and the real coherent floor (about delta^6) is what dominates once p is low or delta is not small. The floor reaches the twirl-predicted infidelity at delta of about 0.048 rad (2.7 degrees) at p = 1e-3 and 0.024 rad at p = 1e-4 for same-sign errors, and 0.082 rad (4.7 degrees) and 0.042 rad for angle-scale errors (two checks). So a twirled analysis would pass a calibration that is in fact limited by a floor; the floor, not the stochastic terms, sets the T-gate calibration requirement. Postselection suppresses coherent error strongly (delta^6), but a second check increases the floor's prefactor.
+
+**A correction made on the way** (kept as a warning about this kind of estimate): early fixed-repeat estimates of c1 swung by factors of 3 between runs because the random cat-measurement outcomes make c1 heavy-tailed; the "15x" and "fault distance drops to 1" statements I first drew from them were artefacts and are withdrawn. The adaptive estimator (`first_order_adaptive`) replaces them. An earlier README also mislabelled the same-sign error as an exact-inverse pair.
+
+Limits: only the check's T and T^dag gates are miscalibrated, systematically (the same delta on all 14 gates, no spread; mismatched T/T^dag beyond the two cases and random per-gate spread were not studied); the injected state's own angle error is not studied (the check projects it away); no coherent two-qubit errors (studied by others on S-state proxies), no leakage, d = 3 only; the closing round is noiseless; the k <= 2 expansion omits cross terms between several coherent gates and several stochastic faults; one twirling convention (q = sin^2(delta/2) per gate). I have not found prior work that does this exact calculation (true-T state vector, miscalibrated check T gates, twirl comparison), but my searches were limited, so novelty is unconfirmed.
+
+Run: `scripts/coherent_second_order.py`, `scripts/coherent_first_order_adaptive.py`, `scripts/twirl_comparison.py`, `scripts/make_twirl_figure.py` (each documents its arguments).
 
 ## Other protocols: what extends easily and what does not
 `magic15/css.py` replaces the hardcoded 15-qubit logic with a general description. A protocol is a pair of binary matrices: `Hx` (X stabilisers: a Z-error pattern is accepted iff `Hx e = 0`) and `K` (X-type operators commuting with every Z stabiliser: an accepted pattern is harmless iff `K e = 0`). Triorthogonal-matrix protocols (Bravyi-Haah) and any CSS code with a known transversal gate plug in directly. Exact enumeration, Monte Carlo, round-chaining and heterogeneous per-qubit noise then come for free.
@@ -59,10 +156,10 @@ Limits, stated plainly:
 - Independent Z noise on the inputs, perfect Cliffords and measurements. Real error floors need a circuit-level model; the `noisy` toy model is not that.
 - Output blocks with k > 1 outputs are scored as "any output wrong"; per-output errors and their correlations are not modelled, so chaining rounds of multi-output protocols is only approximate.
 - The comparison table counts raw input states, not space-time volume, so it does not rank protocols for real hardware. CCZ outputs and T outputs are not directly comparable.
-- Magic state cultivation does not fit this framework at all: it relies on post-selection during growth of a code and on circuit-level fault propagation, which needs a stabiliser-circuit simulator (for example Stim).
+- Magic state cultivation does not fit this framework: it relies on post-selection during growth of a code and on circuit-level fault propagation. The injection stage is now covered separately in `magic15/injection.py` (Stim); the cultivation checks are not.
 
 ## Next steps (not done)
-Circuit-level noise (for example with Stim); a stronger search or the published construction for other Bravyi-Haah sizes; magic-state cultivation; connection to qLDPC code constructions.
+Growth to distance 5 and the second H_XY check; decomposing the controlled-H_XY and verifying the cat state; flag qubits in the extraction round; a stronger search or the published construction for other Bravyi-Haah sizes; connection to qLDPC code constructions.
 
 ## References
-Bravyi and Kitaev, "Universal quantum computation with ideal Clifford gates and noisy ancillas" (2005); Litinski, "Magic state distillation: not as costly as you think" (2019); Gidney, Shutty and Jones, "Magic state cultivation" (2024).
+Bravyi and Kitaev, "Universal quantum computation with ideal Clifford gates and noisy ancillas" (2005); Litinski, "Magic state distillation: not as costly as you think" (2019); Gidney, Shutty and Jones, "Magic state cultivation: growing T states as cheap as CNOT gates" (arXiv:2409.17595, 2024).

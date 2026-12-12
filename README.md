@@ -202,21 +202,25 @@ Every T / T† in the published d=3 circuit is given a Z-rotation error δ (`scr
   second-order-in-p coherent terms were not computed. Novelty relative to arXiv:2603.18457 (S-proxy, coherent two-qubit
   errors) and the fault-distance papers is unconfirmed; I have not searched exhaustively.
 
-## Coherent two-qubit gate error: real-T circuit vs S proxy (exact, one angle)
+## Coherent two-qubit gate error on the real-T circuit (exact, θ = 0.02π)
 
-Every CX of the published d=3 circuit (CX = H·CZ·H) gets the CZ-native over-rotation exp(−iθ/2·Z_c X_t), θ = 0.05
-(`scripts/published_zz.py`, `published_zz.json`). Twirl model: a Z_c X_t fault with q = sin²(θ/2) after every CX.
-c1 is summed over the 489 single faults that are accepted on their own, on both sides.
+Every CX (= H·CZ·H) gets the CZ-native over-rotation exp(−iθ/2·Z_c X_t); twirl model = Z_c X_t fault with q = sin²(θ/2).
+Quantities are exact (`scripts/published_zz_full.py`, `published_zz_full.json`) and use **all 2444** single depolarising
+faults: P_L(p) ≈ c2·p² + A·p + B, with c2 = 32/75 (ideal circuit).
 
-| θ = 0.05 | S proxy | real T |
+| θ = 0.02π (q = 9.9e-4) | exact coherent | Pauli twirl |
 |---|---|---|
-| coherent floor at p=0 | 5.9e-11 | 4.3e-11 |
-| coherent first-order coefficient c1 | 8.3e-9 | 6.0e-9 |
-| twirl: faults up to 3, p·q coupling | 0 / 0 | 0 / 0 |
+| floor B at p = 0 | 2.6e-10 (≈ θ⁸ scaling vs θ = 0.05) | 0 (p·q and q² terms exactly 0) |
+| first-order coefficient A (of p) | 8.4e-5 | 0 |
 
-* At this angle the coherent two-qubit error is tiny: c1·p at p=1e-3 is ~6e-12, versus the ideal 9e-7. This does **not**
-  reproduce the order-of-magnitude damage reported by Hines et al. (arXiv:2603.18457); their setting differs (S proxy, CZ/ZZ errors,
-  other angles and circuit context), and I tested one angle only. Real T and S proxy behave alike here.
-* Twirl is exactly zero through three faults and in c_pq, so it predicts essentially nothing, but the coherent floor (~5e-11) is
-  below what four-fault twirl terms (not computed) could give, so no twirl-vs-coherent ratio is claimed for this error type.
-* Not computed: larger angles, other angles, detected-on-their-own faults, d=5 (42 qubits is beyond this simulator).
+Ratio exact/twirl ≈ 1 + A/(c2·p): **1.4× at p = 5e-4, 1.2× at 1e-3, 1.1× at 2e-3, ~3× at 1e-4, ~20× at 1e-5**. The coherent
+term grows relative to the ideal one as the background noise falls (it crosses the ideal c2·p² near p ≈ 2e-4). The direction
+matches QuasiStim (arXiv:2610.15975); the size is smaller than their reported ≈6× at the largest angle, and the reason is not
+established (different error placement, noise model, or circuit stages are all possible).
+
+**Correction.** An earlier version of this section summed only the 489 faults accepted on their own (6e-9) and called the
+effect negligible; that restriction removed the dominant term (a fault detected alone can pass when the coherent error cancels
+its syndrome). The all-fault sum is 8.4e-5.
+
+Limits: one angle (the θ-scaling of A is not measured), one circuit (d=3 inject+cultivate), terms beyond O(p) and O(q²) not
+computed, no sampling cross-check of the exact sums, S proxy not repeated with the all-fault sum.

@@ -32,3 +32,11 @@ def test_theta_scan_power_laws():
     a = [d["0.0100pi"]["A"], d["0.0150pi"]["A"], f["coh_A_all"]]; b = [d["0.0100pi"]["floor"], d["0.0150pi"]["floor"], f["coh_floor"][1]]
     assert 3.7 < math.log(a[2] / a[0]) / math.log(2) < 4.1       # A ~ theta^4
     assert 7.7 < math.log(b[2] / b[0]) / math.log(2) < 8.3       # floor ~ theta^8
+
+
+def test_twirl_first_order_term_is_nonzero_and_smaller_than_exact():
+    z = json.load(open("scripts/published_twirl_pqq.json")); full = json.load(open("scripts/published_zz_full.json"))
+    assert abs(z["c_pqq"] - 38.6166667) < 1e-3 and z["excluded_max_contribution"] == 0.0
+    assert 2.0 < full["coh_A_all"] / z["A_twirl_0.020pi"] < 2.6
+    zt = json.load(open("scripts/published_twirl_pqq_T.json"))
+    assert abs(zt["c_pqq_T"] - 161.9333333) < 1e-3 and all(6 < zt[k]["ratio"] < 10 for k in ("delta_0.02", "delta_0.05", "delta_0.1"))

@@ -221,7 +221,7 @@ class Sim:
         v = t[tuple(idx)].reshape(-1); return v / np.linalg.norm(v)
 
 
-def stim_skeleton(sim, faults, zins=None):
+def stim_skeleton(sim, faults, zins=None, xins=()):
     """Clifford (S-proxy) Stim circuit equivalent to sim.ops with the given faults inserted deterministically; for validation and signatures.
     Returns a circuit with the detectors of the original and one observable (the original logical-Y readout)."""
     c = stim.Circuit(); nrec = 0; det_done = set()
@@ -232,7 +232,9 @@ def stim_skeleton(sim, faults, zins=None):
         k = o[0]
         if k == "R": c.append("R", [o[1]])
         elif k == "H": c.append("H", [o[1]])
-        elif k == "CX": c.append("CX", [o[1], o[2]])
+        elif k == "CX":
+            c.append("CX", [o[1], o[2]])
+            if i in xins: c.append("CORRELATED_ERROR", [stim.target_z(o[1]), stim.target_x(o[2])], 1.0)     # twirl fault Z_c X_t after this CX
         elif k in ("S", "S_DAG", "T", "TD"):
             c.append("S" if k in ("S", "T") else "S_DAG", [o[1]])
             if i in zins: c.append("CORRELATED_ERROR", [stim.target_z(o[1])], 1.0)         # Z string term of T = S (aI + bZ)
@@ -262,9 +264,9 @@ def stim_outcome(sim, faults):
     return (not det.any()), bool(obs[0, 0])
 
 
-def signature(sim, faults, zins=None):
+def signature(sim, faults, zins=None, xins=()):
     """Detector pattern (as an int bit mask) of the S-proxy skeleton with these faults / Z insertions."""
-    det, _ = stim_skeleton(sim, faults, zins).compile_detector_sampler().sample(1, separate_observables=True)
+    det, _ = stim_skeleton(sim, faults, zins, xins).compile_detector_sampler().sample(1, separate_observables=True)
     return int(sum(1 << k for k, b in enumerate(det[0]) if b))
 
 

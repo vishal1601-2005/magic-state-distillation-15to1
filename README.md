@@ -192,14 +192,16 @@ Every T / T† in the published d=3 circuit is given a Z-rotation error δ (`scr
 | coherent floor at p=0 (per accepted) | 1.2e-9 | 2.9e-7 | 1.8e-5 (≈19·δ⁶) |
 | twirl-model floor at p=0 | 3.5e-11 | 8.6e-9 | 5.5e-7 |
 | coherent first-order term c1 (coefficient of p) | 1.1e-5 | 4.7e-4 | 9.0e-3 (≈72–90·δ⁴) |
-| twirl c1 (p·q coupling c_pq) | 0 | 0 | 0 |
+| twirl first-order term (p·q² order; the p·q coupling is 0, c_pqq = 161.9) | 1.6e-6 | 6.3e-5 | 1.0e-3 |
+| exact / twirl at first order | 7.1× | 7.5× | 8.9× |
 
 * Same-sign errors and "T† is the exact inverse of T" give identical numbers (a conjugation symmetry of this circuit).
-* The twirl underestimates the p=0 floor ~33× (same δ⁶ scaling, so the gap is a constant factor) and misses the
-  first-order-in-p term entirely: c1 = 0 for the ideal circuit (fault distance 2), but coherent errors make it nonzero.
+* The twirl underestimates the p=0 floor ~33× (same δ⁶ scaling, so the gap is a constant factor). At first order in p both the exact
+  and the twirl terms scale as δ⁴ (c1 = 0 for the ideal circuit, fault distance 2; the twirl's p·q coupling vanishes, so its leading
+  term is p·q²); the exact term is 7–9× larger than the twirl's. (An earlier version said the twirl "misses this term entirely";
+  that was wrong, it came from not computing the twirl's p·q² term.)
 * At p = 1e-3 the coherent floor equals the ideal logical error 8.98e-7 at δ ≈ 0.06 rad; the twirl would put that at ≈0.11 rad.
-* Limits: uniform δ on all 15 gates, Pauli noise only, c1 summed over single faults at fixed δ; the twirl's own p·q² term and
-  second-order-in-p coherent terms were not computed. Novelty relative to arXiv:2603.18457 (S-proxy, coherent two-qubit
+* Limits: uniform δ on all 15 gates, Pauli noise only, c1 summed over single faults at fixed δ; second-order-in-p coherent terms were not computed. Novelty relative to arXiv:2603.18457 (S-proxy, coherent two-qubit
   errors) and the fault-distance papers is unconfirmed; I have not searched exhaustively.
 
 ## Coherent two-qubit gate error on the real-T circuit (exact, θ = 0.02π)
@@ -210,12 +212,13 @@ faults: P_L(p) ≈ c2·p² + A·p + B, with c2 = 32/75 (ideal circuit).
 
 | θ = 0.02π (q = 9.9e-4) | exact coherent | Pauli twirl |
 |---|---|---|
-| floor B at p = 0 | 2.6e-10 (≈ θ⁸ scaling vs θ = 0.05) | 0 (p·q and q² terms exactly 0) |
-| first-order coefficient A (of p) | 8.4e-5 | 0 |
+| floor B at p = 0 | 2.6e-10 | 0 through 3 Z_cX_t faults (4+ not computed) |
+| first-order coefficient A (of p) | 8.4e-5 | 3.8e-5 (= q²·c_pqq, c_pqq = 38.6; the p·q and q² terms are exactly 0) |
 
-Ratio exact/twirl ≈ 1 + A/(c2·p): **1.4× at p = 5e-4, 1.2× at 1e-3, 1.1× at 2e-3, ~3× at 1e-4, ~20× at 1e-5**. The coherent
-term grows relative to the ideal one as the background noise falls (it crosses the ideal c2·p² near p ≈ 2e-4). The direction
-matches QuasiStim (arXiv:2610.15975); the size is smaller than their reported ≈6× at the largest angle, and the reason is not
+Total logical error P ≈ c2·p² + A·p (+ floor). Against the ideal circuit without coherent error the extra term is A/(c2·p): 40% at p = 5e-4,
+20% at 1e-3, 10% at 2e-3, 3× at 1e-4, 20× at 1e-5. Against the twirl model (c2·p² + A_tw·p) the exact value is (c2·p + A)/(c2·p + A_tw) =
+**1.2× at p = 5e-4, 1.1× at 1e-3, rising to 2.2× as p → 0** (A/A_tw → 2.2–2.4). The coherent term crosses the ideal c2·p² near p ≈ 2e-4. The direction
+matches QuasiStim (arXiv:2610.15975); the size is smaller than their reported ≈6× at the largest angle, and our exact-vs-twirl gap is smaller still (1.2× at p = 5e-4), reason not
 established (different error placement, noise model, or circuit stages are all possible).
 
 **Correction.** An earlier version of this section summed only the 489 faults accepted on their own (6e-9) and called the
@@ -229,9 +232,19 @@ its syndrome). The all-fault sum is 8.4e-5.
 | A (coefficient of p) | 5.6e-6 | 2.8e-5 | 8.4e-5 |
 | floor B (p = 0) | 1.0e-12 | 2.7e-11 | 2.6e-10 |
 
-A ∝ θ^3.9 (≈ 5.5·θ⁴; local exponents 3.94 and 3.88) and B ∝ θ^8.0. The 0.015π value was predicted from the other two before it was run (predicted 2.7e-5, measured 2.8e-5).
+The twirl's own first-order term is A_tw = q²·c_pqq = 2.4e-6 / 1.2e-5 / 3.8e-5 at the three angles, so exact/twirl = 2.4 / 2.3 / 2.2 (→ ≈2.3 as θ→0). A ∝ θ^3.9 (≈ 5.5·θ⁴; local exponents 3.94 and 3.88) and B ∝ θ^8.0. The 0.015π value was predicted from the other two before it was run (predicted 2.7e-5, measured 2.8e-5).
 Consequences for this circuit: the coherent term equals the ideal 0.4267·p² at p ≈ 13·θ⁴ (1.3e-5, 6e-5, 2e-4 for the three angles), and it stays below 10% of
 the ideal logical error at p = 1e-3 only for θ ≲ 0.053 rad (≈ 0.017π). These are fits to three points of one circuit, not a derivation.
 
 Limits: three angles, one circuit (d=3 inject+cultivate), terms beyond O(p) and O(q²) not
 computed, no sampling cross-check of the exact sums, S proxy not repeated with the all-fault sum.
+
+### Why the exponents are what they are (heuristic, checked against the exact runs)
+
+Expand each rotation exp(−iθ/2·P) = cos(θ/2) − i·sin(θ/2)·P. The circuit then becomes a coherent sum of Pauli-insertion circuits, each with amplitude ∝ (θ/2)^(number of insertions).
+A configuration contributes to the logical error only if it is accepted (detector-silent) and flips the logical, i.e. it is a failing Pauli fault set. The exact twirl enumeration
+shows which sizes exist for this circuit: with ZX insertions on CX gates, one depolarising fault plus one insertion never fails (c_pq = 0) nor do two insertions alone (c_qq = 0, and no failing set of up to three
+insertions), but one fault plus two insertions does (c_pqq = 38.6), as do four insertions alone. An amplitude ∝ θ^k gives a probability ∝ θ^(2k): hence **A ∝ θ⁴** and **floor ∝ θ⁸**, both seen.
+For Z insertions after T gates the numbers are 2 (with one fault: δ⁴) and 3 (alone: δ⁶). The prefactor differs between the exact and the twirl model because the exact model adds
+the amplitudes of failing configurations that share a detector signature and logical outcome before squaring (interference), whereas the twirl adds their probabilities; the measured ratios (≈2.3 for two-qubit, 7–9 for T) are
+the net effect. I did not derive those ratios; this is a consistency argument, not a proof.

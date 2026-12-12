@@ -269,3 +269,18 @@ In Gidney's `cz` gateset circuit the check layer is C_XYZ (= S_DAG then H), C_ZY
 reproduces the real-T circuit: the noiseless run accepts with certainty (acceptance 1, infidelity 0), the structure matches the CX circuit (15 T positions, Z-signature span of rank 4), and the S-proxy
 simulation agrees with Stim on all 3581 single faults and 800 random pairs. The first-order coefficient c1 of the ideal T circuit is 0 (fault distance 2). Noise model for these runs: every noise location of the
 circuit fails with probability p (si1000's non-uniform rates are not used), so absolute numbers differ from the CX circuit. The long exact runs (`scripts/cz_t_study.py`, resumable via `scripts/resume_all.sh`) write to `results/cz_t/`.
+
+### Why the exact and twirl first-order terms differ: amplitude-level decomposition (`scripts/interference_T.py`, `interference_ZX.py`)
+
+To leading order a coherent rotation error exp(−iθ/2·P) = cos(θ/2) − i·sin(θ/2)·P adds one Pauli insertion with amplitude −iθ/2. For a fixed depolarising fault f, the accepted but logically wrong part
+of the final state is the sum, over pairs of insertions, of (−iθ/2)² × (the state produced by the circuit with f and those two insertions), added **within each measurement record**. The exact (coherent) logical error adds
+these amplitudes before squaring; the Pauli twirl adds their probabilities. Evaluating both from the same exact leaves of the state-vector simulation:
+
+* **T-gate rotation error (Z after each of the 15 T/T† gates).** Exact coefficient of δ⁴: 70.8458 (the full exact run at δ = 0.02 gives 71.7, the ~1% difference being higher order); twirl coefficient 10.1208 (= c_pqq/16, which equals the independently computed
+  twirl term). **The ratio is exactly 7.000 for each of the 107 contributing faults.** Each contributing fault has either 21 or 105 failing insertion pairs (probability weights 21/16 or 105/16 in units of δ⁴); they fall
+  into measurement records in groups of 7 pairs that add with equal phase, giving |Σ|² = 7 × Σ|·|². I did not derive why the group size is 7 (the 7 data qubits of the code are the obvious suspect).
+* **Two-qubit error (Z_c X_t after every CX).** Exact coefficient of θ⁴: 5.829 (the exact runs give 5.75 at 0.01π and 5.41 at 0.02π; the trend toward 5.83 as θ → 0 is consistent); twirl 2.4135. The ratio is 2.415
+  on average but **not uniform**: per fault it is 0 (complete destructive interference, 36 of 170 faults), between 0 and 1, exactly 1, about 2 (86 faults), 4, or 7.7. So for two-qubit errors the twirl can overestimate individual
+  contributions as well as underestimate them; the net factor is a weighted mix.
+
+This turns the earlier measured ratios (≈2.3 and 7–9) into an explained quantity at leading order; the θ and δ dependence beyond leading order (the 7.1 → 8.9 drift with δ) is not covered.

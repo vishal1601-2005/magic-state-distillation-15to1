@@ -72,3 +72,17 @@ def test_cz_gateset_circuit_noiseless_and_filter():
     for op, code, w in f.faults[::40]:                             # spot check against Stim on the S proxy
         acc, inf = s.run({op: code}); a, l = stim_outcome(s, {op: code})
         assert (acc > 0.5) == a and (not a or (inf > 0.5) == l)
+
+
+def test_interference_decomposition_matches_exact_and_twirl_terms():
+    rows = [json.loads(l) for l in open("results/interference_T.jsonl")]
+    A = sum(r["w"] * r["coh"] for r in rows); B = sum(r["w"] * r["twirl"] for r in rows)
+    assert abs(B - json.load(open("scripts/published_twirl_pqq_T.json"))["c_pqq_T"] / 16) < 1e-9      # reproduces the independently computed twirl p*q^2 term
+    assert abs(A / B - 7.0) < 1e-9                                                                    # exact interference factor 7
+    assert all(abs(r["coh"] / r["twirl"] - 7.0) < 1e-9 for r in rows if r["twirl"] > 1e-20)           # for every contributing fault
+    ex = json.load(open("scripts/published_coherent.json"))["same_sign_0.02"]["c1"] / 0.02 ** 4
+    assert abs(A - ex) / A < 0.03                                                                     # amplitude model vs the exact delta=0.02 run (higher orders ~1%)
+    z = [json.loads(l) for l in open("results/interference_ZX.jsonl")]
+    Az = sum(r["w"] * r["coh"] for r in z); Bz = sum(r["w"] * r["twirl"] for r in z)
+    assert abs(Bz - json.load(open("scripts/published_twirl_pqq.json"))["c_pqq"] / 16) < 1e-9
+    assert 2.3 < Az / Bz < 2.5

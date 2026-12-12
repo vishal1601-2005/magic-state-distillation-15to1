@@ -100,7 +100,7 @@ class Sim:
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
         self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}
         self.mpp_index = next(i for i, o in enumerate(self.ops) if o[0] == "MPP")
-        self.eps = 1e-13; self.zz = 0.0; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
+        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
         self.phase["T"] = OMEGA * np.exp(1j * t_err[0]); self.phase["TD"] = np.conj(OMEGA) * np.exp(1j * t_err[1])
 
     # ---- gates on a flat state of shape (2**NQ,)
@@ -212,6 +212,7 @@ class Sim:
                         if not branches: break
                     if not branches: alive = False; break
                     for ps, rc in branches:
+                        if self.collect is not None: self.collect.append((rc, ps.copy()))      # accepted leaves (record tuple, unnormalised state) for amplitude-level analysis
                         mass = float(np.vdot(ps, ps).real); f = self._fid(ps) if self.ideal is not None else 1.0
                         acc += mass; inf += mass * (1 - f)
                     alive = False; break
@@ -224,6 +225,12 @@ class Sim:
         inner = np.tensordot(np.conj(self.ideal).reshape((2,) * len(data)), t, axes=(list(range(len(data))), list(data)))
         return float(np.vdot(inner, inner).real / np.vdot(psi, psi).real)
 
+    def err_part(self, psi):
+        """Component of an accepted state orthogonal to (ideal data state) x (anything on the auxiliaries)."""
+        t = psi.reshape((2,) * NQ); data = list(self.data_axes); aux = [q for q in range(NQ) if q not in data]
+        inner = np.tensordot(np.conj(self.ideal).reshape((2,) * len(data)), t, axes=(list(range(len(data))), data))
+        comp = np.moveaxis(np.tensordot(self.ideal.reshape((2,) * len(data)), inner, axes=0), list(range(NQ)), data + aux)
+        return (t - comp).reshape(-1)
     def _ideal(self):
         """Noiseless run: data qubits are those in the final stabiliser/logical products; ideal data vector from the accepted noiseless branch."""
         prods = self.ops[self.mpp_index][1]; self.data_axes = tuple(sorted({q for p in prods for _, q in p}))

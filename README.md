@@ -222,5 +222,16 @@ established (different error placement, noise model, or circuit stages are all p
 effect negligible; that restriction removed the dominant term (a fault detected alone can pass when the coherent error cancels
 its syndrome). The all-fault sum is 8.4e-5.
 
-Limits: one angle (the θ-scaling of A is not measured), one circuit (d=3 inject+cultivate), terms beyond O(p) and O(q²) not
+### θ scan (`scripts/published_zz_scan.py`, `published_zz_scan.json`)
+
+| θ | 0.01π | 0.015π | 0.02π |
+|---|---|---|---|
+| A (coefficient of p) | 5.6e-6 | 2.8e-5 | 8.4e-5 |
+| floor B (p = 0) | 1.0e-12 | 2.7e-11 | 2.6e-10 |
+
+A ∝ θ^3.9 (≈ 5.5·θ⁴; local exponents 3.94 and 3.88) and B ∝ θ^8.0. The 0.015π value was predicted from the other two before it was run (predicted 2.7e-5, measured 2.8e-5).
+Consequences for this circuit: the coherent term equals the ideal 0.4267·p² at p ≈ 13·θ⁴ (1.3e-5, 6e-5, 2e-4 for the three angles), and it stays below 10% of
+the ideal logical error at p = 1e-3 only for θ ≲ 0.053 rad (≈ 0.017π). These are fits to three points of one circuit, not a derivation.
+
+Limits: three angles, one circuit (d=3 inject+cultivate), terms beyond O(p) and O(q²) not
 computed, no sampling cross-check of the exact sums, S proxy not repeated with the all-fault sum.

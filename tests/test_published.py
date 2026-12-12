@@ -24,3 +24,11 @@ def test_coherent_two_qubit_error_first_order_term_and_twirl_blindness():
     assert abs(z["twirl_cpq_all"]) < 1e-9 and abs(z["twirl_cqq"]) < 1e-9     # twirl has no p*q / q^2 term
     assert 7e-5 < z["coh_A_all"] < 1e-4                                       # exact coherent first-order coefficient
     assert 1e-10 < z["coh_floor"][1] < 1e-9
+
+
+def test_theta_scan_power_laws():
+    import math
+    d = json.load(open("scripts/published_zz_scan.json")); f = json.load(open("scripts/published_zz_full.json"))
+    a = [d["0.0100pi"]["A"], d["0.0150pi"]["A"], f["coh_A_all"]]; b = [d["0.0100pi"]["floor"], d["0.0150pi"]["floor"], f["coh_floor"][1]]
+    assert 3.7 < math.log(a[2] / a[0]) / math.log(2) < 4.1       # A ~ theta^4
+    assert 7.7 < math.log(b[2] / b[0]) / math.log(2) < 8.3       # floor ~ theta^8

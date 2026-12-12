@@ -262,3 +262,10 @@ backend (Clifft / SOFT report ~12 machine-hours on a 16-core CPU for the T circu
 d=3: w0 = 4, w1 = 2 (floor ∝ θ⁸, first-order term ∝ θ⁴, as measured exactly for the CX circuit); d=5: w0 ≤ 9 (search limits), w1 > 3 (exhaustive up to three insertions with one fault, `scripts/one_fault_distance.py`),
 so the S-proxy d=5 first-order term is of order θ⁸ or smaller (θ¹⁶ in probability would be needed for w1 = 8). These are statements about the Clifford S proxy only. The T circuit has a lower Pauli fault
 distance at d=5 (Chan et al., arXiv:2609.17706), and the CZ-gateset circuits do not use plain S gates (the check layer is built from C_XYZ / C_ZYX), so a real-T version still needs a verified decomposition.
+
+### CZ-gateset circuit, real T (exact): decomposition and status
+
+In Gidney's `cz` gateset circuit the check layer is C_XYZ (= S_DAG then H), C_ZYX (= H then S) and SQRT_X_DAG (= H S_DAG H); replacing the S-type gate in each by T / T_DAG
+reproduces the real-T circuit: the noiseless run accepts with certainty (acceptance 1, infidelity 0), the structure matches the CX circuit (15 T positions, Z-signature span of rank 4), and the S-proxy
+simulation agrees with Stim on all 3581 single faults and 800 random pairs. The first-order coefficient c1 of the ideal T circuit is 0 (fault distance 2). Noise model for these runs: every noise location of the
+circuit fails with probability p (si1000's non-uniform rates are not used), so absolute numbers differ from the CX circuit. The long exact runs (`scripts/cz_t_study.py`, resumable via `scripts/resume_all.sh`) write to `results/cz_t/`.

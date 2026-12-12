@@ -34,8 +34,18 @@ def parse(path, t_gates=True):
             for x in q: ops += [("R", x), ("H", x)]
         elif n == "CX":
             for i in range(0, len(q), 2): ops.append(("CX", q[i], q[i + 1]))
+        elif n == "H":
+            for x in q: ops.append(("H", x))
+        elif n == "CZ":
+            for i in range(0, len(q), 2): ops.append(("CZ", q[i], q[i + 1]))
         elif n in ("S", "S_DAG"):
             for x in q: ops.append((("T" if n == "S" else "TD") if t_gates else n, x))
+        elif n == "C_XYZ":                       # = S_DAG then H  (the only word in H, S, S_DAG with a single S-type gate); real-T version: T_DAG then H
+            for x in q: ops += [(("TD" if t_gates else "S_DAG"), x), ("H", x)]
+        elif n == "C_ZYX":                       # = H then S
+            for x in q: ops += [("H", x), (("T" if t_gates else "S"), x)]
+        elif n == "SQRT_X_DAG":                  # H S_DAG H; in the css circuit this is the single S_DAG that becomes T_DAG in the real-T circuit
+            for x in q: ops += [("H", x), (("TD" if t_gates else "S_DAG"), x), ("H", x)]
         elif n == "X_ERROR":
             for x in q: add_nf([x], [(1,)], 1.0)
         elif n == "Z_ERROR":
@@ -101,6 +111,14 @@ class Sim:
         if code == 1: t = v[:, 0, :].copy(); v[:, 0, :] = v[:, 1, :]; v[:, 1, :] = t
         elif code == 3: v[:, 1, :] *= -1
         elif code == 2: t = v[:, 0, :].copy(); v[:, 0, :] = -1j * v[:, 1, :]; v[:, 1, :] = 1j * t
+    def _bits(self, a, b, kind):
+        if not hasattr(self, "_bc"): self._bc = {}
+        if (kind, a, b) not in self._bc:
+            idx = np.arange(2 ** NQ); ba = (idx >> (NQ - 1 - a)) & 1; bb = (idx >> (NQ - 1 - b)) & 1
+            self._bc[(kind, a, b)] = (1 - 2 * (ba & bb)) if kind == "cz" else (1 - 2 * (ba ^ bb))
+        return self._bc[(kind, a, b)]
+    def _cz(self, psi, a, b): psi *= self._bits(a, b, "cz")
+    def _zz_rot(self, psi, a, b, th): psi *= np.exp(-0.5j * th * self._bits(a, b, "zz"))
     def _zx_rot(self, psi, c, t, th):
         self._h(psi, t)
         key = (c, t)
@@ -133,6 +151,10 @@ class Sim:
                     if c is not None:
                         for q, code in zip(o[1], o[2][c]):
                             if code: self._pauli(psi, code, q)
+                elif k == "CZ":
+                    self._cz(psi, o[1], o[2])
+                    if self.zz: self._zz_rot(psi, o[1], o[2], self.zz)                       # coherent over-rotation exp(-i zz/2 Z_a Z_b)
+                    if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 3, o[2])   # twirl: Z_a Z_b fault
                 elif k == "CX":
                     self._cx(psi, o[1], o[2])
                     if self.zz: self._zx_rot(psi, o[1], o[2], self.zz)   # coherent over-rotation exp(-i zz/2 Z_c X_t) of the CZ-native gate
@@ -232,6 +254,9 @@ def stim_skeleton(sim, faults, zins=None, xins=()):
         k = o[0]
         if k == "R": c.append("R", [o[1]])
         elif k == "H": c.append("H", [o[1]])
+        elif k == "CZ":
+            c.append("CZ", [o[1], o[2]])
+            if i in xins: c.append("CORRELATED_ERROR", [stim.target_z(o[1]), stim.target_z(o[2])], 1.0)
         elif k == "CX":
             c.append("CX", [o[1], o[2]])
             if i in xins: c.append("CORRELATED_ERROR", [stim.target_z(o[1]), stim.target_x(o[2])], 1.0)     # twirl fault Z_c X_t after this CX

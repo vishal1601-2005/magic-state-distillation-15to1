@@ -1,1 +1,2 @@
 # name command   (one job per line; each command must be resumable)
+cz_t PYTHONPATH=. python scripts/cz_t_study.py pqq floor c2 A

@@ -59,3 +59,16 @@ def test_one_fault_insertion_distance():
         return buf.getvalue().strip().splitlines()[-1].strip()
     assert w1("testdata/gidney_d3_unitary_inject_cultivate_p0.001_Yproxy.stim").startswith("w1 = 2")      # A ~ theta^4, as measured exactly
     assert w1("testdata/cz/gidney_cz_d5_si1000_p0.001_Yproxy.stim").startswith("w1 = > 3")                # d=5: A ~ theta^8 or smaller
+
+
+def test_cz_gateset_circuit_noiseless_and_filter():
+    from magic15.published import PairFilter, stim_outcome
+    P2 = "testdata/cz/gidney_cz_d3_si1000_p0.001_Yproxy.stim"
+    for tg in (False, True):
+        acc, inf = Sim(P2, t_gates=tg).run({})
+        assert abs(acc - 1) < 1e-9 and abs(inf) < 1e-9
+    s = Sim(P2, t_gates=False); f = PairFilter(Sim(P2))
+    assert len(f.tpos) == 15 and len(f.basis) == 4
+    for op, code, w in f.faults[::40]:                             # spot check against Stim on the S proxy
+        acc, inf = s.run({op: code}); a, l = stim_outcome(s, {op: code})
+        assert (acc > 0.5) == a and (not a or (inf > 0.5) == l)

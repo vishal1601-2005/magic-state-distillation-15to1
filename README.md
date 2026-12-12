@@ -248,3 +248,12 @@ insertions), but one fault plus two insertions does (c_pqq = 38.6), as do four i
 For Z insertions after T gates the numbers are 2 (with one fault: δ⁴) and 3 (alone: δ⁶). The prefactor differs between the exact and the twirl model because the exact model adds
 the amplitudes of failing configurations that share a detector signature and logical outcome before squaring (interference), whereas the twirl adds their probabilities; the measured ratios (≈2.3 for two-qubit, 7–9 for T) are
 the net effect. I did not derive those ratios; this is a consistency argument, not a proof.
+
+### Towards d=5 (what is and is not established)
+
+`scripts/insertion_distance.py` uses Stim's exact search to find the smallest set of Z_c X_t insertions (one possible after each CX) that is an undetected logical error in the S-proxy circuit, w0.
+d=3: **w0 = 4**, matching the exact θ⁸ floor (probability exponent 2·w0). d=5 (circuit generated with Gidney's `make_circuits`, `testdata/`, Apache-2.0): w0 ≤ 9 (the search is run with
+size limits, so this is an upper bound on the true minimum), i.e. a floor of order θ¹⁸ or smaller **for CX insertions only**. This is not a d=5 result: the d=5 circuit implements most of its
+checks as multi-qubit Pauli measurements (MPP), whose gates are not modelled by CX insertions, so the coherent-error model here omits most of the physical two-qubit gates; and the S proxy
+hides the T-specific fault-distance drop at d=5 (Chan et al., arXiv:2609.17706). A real d=5 coherent study needs (a) the checks decomposed into gates, (b) a non-Clifford exact or very-high-shot
+backend (Clifft / SOFT report ~12 machine-hours on a 16-core CPU for the T circuit under Pauli noise alone), neither of which this repository provides.

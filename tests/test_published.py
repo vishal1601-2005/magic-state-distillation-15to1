@@ -40,3 +40,11 @@ def test_twirl_first_order_term_is_nonzero_and_smaller_than_exact():
     assert 2.0 < full["coh_A_all"] / z["A_twirl_0.020pi"] < 2.6
     zt = json.load(open("scripts/published_twirl_pqq_T.json"))
     assert abs(zt["c_pqq_T"] - 161.9333333) < 1e-3 and all(6 < zt[k]["ratio"] < 10 for k in ("delta_0.02", "delta_0.05", "delta_0.1"))
+
+
+def test_insertion_distance_d3_predicts_theta8_floor():
+    import sys; sys.path.insert(0, "scripts")
+    from insertion_distance import build
+    c = build("testdata/gidney_d3_unitary_inject_cultivate_p0.001_Yproxy.stim")
+    e = c.search_for_undetectable_logical_errors(dont_explore_detection_event_sets_with_size_above=12, dont_explore_edges_with_degree_above=12, dont_explore_edges_increasing_symptom_degree=True, canonicalize_circuit_errors=True)
+    assert len(e) == 4                                           # 2*4 = the measured theta^8 floor exponent

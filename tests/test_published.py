@@ -48,3 +48,14 @@ def test_insertion_distance_d3_predicts_theta8_floor():
     c = build("testdata/gidney_d3_unitary_inject_cultivate_p0.001_Yproxy.stim")
     e = c.search_for_undetectable_logical_errors(dont_explore_detection_event_sets_with_size_above=12, dont_explore_edges_with_degree_above=12, dont_explore_edges_increasing_symptom_degree=True, canonicalize_circuit_errors=True)
     assert len(e) == 4                                           # 2*4 = the measured theta^8 floor exponent
+
+
+def test_one_fault_insertion_distance():
+    import sys, io, contextlib; sys.path.insert(0, "scripts")
+    import one_fault_distance as o
+    def w1(p):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): o.main(p)
+        return buf.getvalue().strip().splitlines()[-1].strip()
+    assert w1("testdata/gidney_d3_unitary_inject_cultivate_p0.001_Yproxy.stim").startswith("w1 = 2")      # A ~ theta^4, as measured exactly
+    assert w1("testdata/cz/gidney_cz_d5_si1000_p0.001_Yproxy.stim").startswith("w1 = > 3")                # d=5: A ~ theta^8 or smaller

@@ -257,3 +257,8 @@ size limits, so this is an upper bound on the true minimum), i.e. a floor of ord
 checks as multi-qubit Pauli measurements (MPP), whose gates are not modelled by CX insertions, so the coherent-error model here omits most of the physical two-qubit gates; and the S proxy
 hides the T-specific fault-distance drop at d=5 (Chan et al., arXiv:2609.17706). A real d=5 coherent study needs (a) the checks decomposed into gates, (b) a non-Clifford exact or very-high-shot
 backend (Clifft / SOFT report ~12 machine-hours on a 16-core CPU for the T circuit under Pauli noise alone), neither of which this repository provides.
+
+**CZ-gate circuits (Gidney's `cz` gateset, noise `si1000`, checks as explicit CZ gates; coherent error exp(−iθ/2·Z_aZ_b) per CZ).** Insertion distances are the same as for the CX circuits:
+d=3: w0 = 4, w1 = 2 (floor ∝ θ⁸, first-order term ∝ θ⁴, as measured exactly for the CX circuit); d=5: w0 ≤ 9 (search limits), w1 > 3 (exhaustive up to three insertions with one fault, `scripts/one_fault_distance.py`),
+so the S-proxy d=5 first-order term is of order θ⁸ or smaller (θ¹⁶ in probability would be needed for w1 = 8). These are statements about the Clifford S proxy only. The T circuit has a lower Pauli fault
+distance at d=5 (Chan et al., arXiv:2609.17706), and the CZ-gateset circuits do not use plain S gates (the check layer is built from C_XYZ / C_ZYX), so a real-T version still needs a verified decomposition.

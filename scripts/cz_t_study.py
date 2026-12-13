@@ -10,7 +10,8 @@ from magic15.published import Sim, PairFilter, signature
 from magic15.checkpoint import resumable_sum
 P = "testdata/cz/gidney_cz_d3_si1000_p0.001_Yproxy.stim"; OUT = "results/cz_t"; os.makedirs(OUT, exist_ok=True)
 S = Sim(P); PF = PairFilter(S); F = PF.faults; CZ = [i for i, o in enumerate(S.ops) if o[0] == "CZ"]
-THETAS = [0.02 * np.pi, 0.01 * np.pi]; TH = [0.0]
+THETAS = [0.02 * np.pi]   # a second angle (0.01 pi) can be added; ~4.5 h each
+TH = [0.0]
 def pair_cands(): return [(a, b) for a in range(len(F)) for b in range(a + 1, len(F)) if PF.cls[a] == PF.cls[b] and F[a][0] != F[b][0]]
 def triple_cands():
     xs = {t: signature(S, {}, None, {t}) for t in CZ}; by = collections.defaultdict(list)

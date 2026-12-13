@@ -1,0 +1,47 @@
+# Coherent rotation errors in magic-state cultivation: exact scaling and the limits of Pauli twirling at distance 3
+
+*Working draft. Numbers marked **[pending]** are still being computed. Everything else is reproduced by the code and data in this repository (see "Reproducing").*
+
+## Summary
+
+We study the distance-3 "inject + cultivate" circuit of Gidney, Shutty and Jones (arXiv:2409.17595) with real T gates, not the S-gate proxy, under *coherent* errors: a small rotation error δ on every T/T† gate, and a small over-rotation θ of every two-qubit gate (CZ-native Z⊗Z or the equivalent Z⊗X on CX). Using an exact state-vector simulator with outcome branching and an exact filter that discards fault pairs that cannot contribute, we find:
+
+1. The simulator reproduces the published leading coefficient: the logical error per accepted shot is 32/75·p² + …, matching Wan and Zapirain (arXiv:2609.18922), summed exactly over 205,842 candidate fault pairs.
+2. For coherent errors the p = 0 floor scales as δ⁶ for T-gate rotation errors and θ⁸ for two-qubit over-rotations, and the first-order term in the depolarising rate p scales as δ⁴ and θ⁴ respectively. The ideal circuit has no first-order term (fault distance 2), so both are new first-order contributions created by coherence.
+3. The exponents follow from the smallest failing Pauli-insertion sets: a rotation exp(−iθ/2·P) = cos(θ/2) − i sin(θ/2)·P contributes a Pauli insertion with amplitude ∝ θ, and a failing set of size k gives probability ∝ θ^(2k). The relevant sizes (floor: 3 insertions for T, 4 for two-qubit; first order: 2 insertions plus one fault, for both) can be found with Stim's search.
+4. A Pauli-twirled model of the same errors gets the exponents right but the constants wrong. At first order the exact coefficient exceeds the twirl's by a factor that is **exactly 7** for T-gate errors (for each of the 107 contributing faults) and **2.4 on average, with large per-fault spread** (0 to 7.7) for two-qubit errors. The factor is quantified by an amplitude-level decomposition: exact errors add amplitudes of failing insertion configurations within a measurement record before squaring, the twirl adds probabilities. For the T-gate floor the twirl is about 33× too low.
+5. Practical consequence for this circuit: at p = 1e-3 the two-qubit coherent term stays below 10% of the ideal logical error only for θ ≲ 0.053 rad, and it exceeds the ideal p² term whenever p ≲ 13·θ⁴.
+
+## What is and is not new
+
+Related work: Hines et al. (arXiv:2603.18457) show that coherent errors can raise cultivation logical error rates well above stochastic estimates using the S proxy; QuasiStim (arXiv:2610.15975) simulates coherent ZZ errors on the cultivation circuit and reports twirl gaps up to about 6×; Wan and Zapirain (arXiv:2609.18922), Clifft (arXiv:2604.27058) and others give exact or high-throughput simulation of the real-T circuit under Pauli noise; Chan et al. (arXiv:2609.17706) explain the T versus S fault-distance difference. We did not find, in the papers we read, (i) rotation errors on the non-Clifford gates themselves, (ii) exact scaling exponents and prefactors derived from Pauli-insertion sets, or (iii) the exact interference factors above. That is a statement about what we read, not a proof of absence. Our two-qubit twirl gap at p = 5e-4 is 1.2×, smaller than QuasiStim's reported 6×; the difference is unexplained (error placement, noise model and circuit stages all differ).
+
+## Method
+
+*Exact simulator* (`magic15/published.py`). State-vector simulation of the 15 qubits with every measurement outcome branched exactly, detector-based pruning, and the logical infidelity read from the state at a noiseless final readout. S gates of the published Stim circuit are replaced by T gates (noiseless circuit: acceptance 1, infidelity 0). Validated against Stim on the S proxy: all single faults and random fault pairs agree.
+
+*Exact pair filter.* T^± = S^±(aI + bZ), so the T circuit is a sum of Clifford circuits with Z insertions; a fault pair can have nonzero accepted amplitude only if the XOR of their S-proxy detector signatures lies in the GF(2) span of the single-Z signatures at the T positions (rank 4 here). 4000 random excluded pairs all had zero contribution.
+
+*Coherent and twirled errors.* The coherent error is applied as an exact unitary. The twirl replaces exp(−iθ/2·P) by a Pauli-P fault of probability sin²(θ/2). Orders p, pq, q² and pq² of the twirl are computed exactly with the same filter.
+
+*Insertion distance* (`scripts/insertion_distance.py`, `one_fault_distance.py`): minimum number of insertions that is an undetected logical error (w0) or fails together with one ordinary fault (w1); predicted exponents 2·w0 and 2·w1 (checked against the exact runs at d = 3).
+
+## Results (d = 3, uniform depolarising noise p on every location)
+
+| quantity | T-gate error δ | two-qubit error θ |
+|---|---|---|
+| floor exponent / coefficient | δ⁶, ≈ 19·δ⁶ (twirl ≈ 33× lower) | θ⁸, e.g. 2.6e-10 at θ = 0.02π |
+| first-order exponent | δ⁴, ≈ 71·δ⁴ | θ⁴, ≈ 5.8·θ⁴ |
+| twirl first-order coefficient | 10.1·δ⁴ | 2.41·θ⁴ |
+| exact / twirl at first order | exactly 7 (all contributing faults) | 2.4 average, per fault 0 to 7.7 |
+| w0, w1 (smallest failing insertion sets) | 3, 2 (from exact twirl enumeration) | 4, 2 (Stim search and exact) |
+
+CZ-gate version of the circuit (explicit CZ gates, real T): **[pending]**.
+
+## Limits
+
+One code distance (d = 3), one circuit family, uniform error angles, Pauli noise otherwise. The first-order statements are leading order in the angle (the factor of 7 drifts to ≈ 9 by δ = 0.1). The d = 5 S-proxy insertion distances (floor ≤ θ¹⁸, first order ≥ θ⁸ with CZ gates) are for the Clifford proxy only and say nothing about the real-T circuit, whose Pauli fault distance is lower. A real-T d = 5 study needs a non-Clifford backend at a scale this work did not have. We do not explain why the group size is 7 in the T-gate interference.
+
+## Reproducing
+
+`pip install numpy stim pytest`, `python -m pytest -q` (the long exact runs are stored under `scripts/*.json` and `results/`; regeneration scripts are named in the README). The published circuits are generated by Gidney et al.'s code (Apache-2.0) and stored under `testdata/`.

@@ -86,3 +86,15 @@ def test_interference_decomposition_matches_exact_and_twirl_terms():
     Az = sum(r["w"] * r["coh"] for r in z); Bz = sum(r["w"] * r["twirl"] for r in z)
     assert abs(Bz - json.load(open("scripts/published_twirl_pqq.json"))["c_pqq"] / 16) < 1e-9
     assert 2.3 < Az / Bz < 2.5
+
+
+def test_cz_circuit_exact_results_stored():
+    import math
+    c2 = json.load(open("results/cz_t/c2.json")); pq = json.load(open("results/cz_t/pqq.json")); A = json.load(open("results/cz_t/A_0.020pi.json"))
+    fl = json.load(open("results/cz_t/floor_0.020pi.json"))
+    assert c2["done"] == 473445 and abs(c2["total"] - 506 / 225) < 1e-8
+    assert pq["done"] == 69630 and abs(pq["total"] - 68.45) < 1e-6
+    assert A["done"] == 3581 and 1.2e-4 < A["total"] < 1.3e-4
+    assert abs(fl["floor"] - json.load(open("scripts/published_zz_full.json"))["coh_floor"][1]) / fl["floor"] < 1e-4     # same ideal unitary as the CX circuit
+    q = math.sin(0.02 * math.pi / 2) ** 2
+    assert 1.8 < A["total"] / (q * q * pq["total"]) < 2.0

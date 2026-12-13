@@ -36,7 +36,18 @@ Related work: Hines et al. (arXiv:2603.18457) show that coherent errors can rais
 | exact / twirl at first order | exactly 7 (all contributing faults) | 2.4 average, per fault 0 to 7.7 |
 | w0, w1 (smallest failing insertion sets) | 3, 2 (from exact twirl enumeration) | 4, 2 (Stim search and exact) |
 
-CZ-gate version of the circuit (explicit CZ gates, real T): **[pending]**.
+CZ-gate version of the circuit (Gidney's `cz` gateset with explicit CZ gates, real T, coherent error exp(−iθ/2·Z⊗Z) per CZ, probability p at every noise location of the circuit), θ = 0.02π, exact over all 3581 single faults:
+
+| quantity | CZ circuit | CX circuit (for comparison) |
+|---|---|---|
+| ideal second-order coefficient c2 | 2.249 | 0.427 (= 32/75) |
+| coherent floor at p = 0 | 2.64e-10 | 2.64e-10 |
+| coherent first-order coefficient A | 1.25e-4 (= 8.05·θ⁴) | 8.4e-5 (= 5.8·θ⁴ at leading order) |
+| twirl first-order coefficient (q²·c_pqq, c_pqq = 68.45) | 6.66e-5 | 3.8e-5 |
+| exact ÷ twirl, first order | 1.88 | 2.2 |
+| coherent term ÷ ideal c2·p² at p = 10⁻³ | 5.6 % | 20 % |
+
+The floor is identical in the two circuits (they implement the same ideal unitary), and the first-order term has the same θ⁴ structure with a similar interference factor. The coherent term is relatively smaller in the CZ circuit only because its ideal c2 is five times larger (more noise locations at which fault pairs fail); the absolute coherent coefficient is larger. A single angle was run on the CZ circuit, so the θ⁴ scaling there is inferred, not measured (CX circuit: measured at three angles); under that law the 10 % tolerance at p = 10⁻³ would be θ ≈ 0.073 rad. The noise model assigns probability p to every location, not the circuit's native non-uniform rates.
 
 ## Limits
 

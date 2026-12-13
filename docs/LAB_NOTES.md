@@ -282,3 +282,8 @@ these amplitudes before squaring; the Pauli twirl adds their probabilities. Eval
   contributions as well as underestimate them; the net factor is a weighted mix.
 
 This turns the earlier measured ratios (≈2.3 and 7–9) into an explained quantity at leading order; the θ and δ dependence beyond leading order (the 7.1 → 8.9 drift with δ) is not covered.
+
+
+### CZ-gateset circuit, real T: results
+
+Exact runs (`scripts/cz_t_study.py`, outputs in `results/cz_t/`), θ = 0.02π: c2 = 2.249, twirl c_pqq = 68.45 (A_twirl = 6.66e-5), coherent floor 2.64e-10 (identical to the CX circuit), coherent first-order A = 1.25e-4, exact/twirl = 1.88. See NOTE.md for the comparison table and caveats.

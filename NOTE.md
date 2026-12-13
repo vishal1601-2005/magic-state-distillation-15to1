@@ -9,7 +9,7 @@ We study the distance-3 "inject + cultivate" circuit of Gidney, Shutty and Jones
 1. The simulator reproduces the published leading coefficient: the logical error per accepted shot is 32/75·p² + …, matching Wan and Zapirain (arXiv:2609.18922), summed exactly over 205,842 candidate fault pairs.
 2. For coherent errors the p = 0 floor scales as δ⁶ for T-gate rotation errors and θ⁸ for two-qubit over-rotations, and the first-order term in the depolarising rate p scales as δ⁴ and θ⁴ respectively. The ideal circuit has no first-order term (fault distance 2), so both are new first-order contributions created by coherence.
 3. The exponents follow from the smallest failing Pauli-insertion sets: a rotation exp(−iθ/2·P) = cos(θ/2) − i sin(θ/2)·P contributes a Pauli insertion with amplitude ∝ θ, and a failing set of size k gives probability ∝ θ^(2k). The relevant sizes (floor: 3 insertions for T, 4 for two-qubit; first order: 2 insertions plus one fault, for both) can be found with Stim's search.
-4. A Pauli-twirled model of the same errors gets the exponents right but the constants wrong. At first order the exact coefficient exceeds the twirl's by a factor that is **exactly 7** for T-gate errors (for each of the 107 contributing faults) and **2.4 on average, with large per-fault spread** (0 to 7.7) for two-qubit errors. The factor is quantified by an amplitude-level decomposition: exact errors add amplitudes of failing insertion configurations within a measurement record before squaring, the twirl adds probabilities. For the T-gate floor the twirl is about 33× too low.
+4. A Pauli-twirled model of the same errors gets the exponents right but the constants wrong. At first order the exact coefficient exceeds the twirl's by a factor that is **exactly 7** for T-gate errors (for each of the 107 contributing faults) and **2.4 on average, with large per-fault spread** (0 to 7.7) for two-qubit errors. The factor is quantified by an amplitude-level decomposition: exact errors add amplitudes of failing insertion configurations within a measurement record before squaring, the twirl adds probabilities. For the T-gate floor the twirl is 35× too low at leading order (1225/64 vs 35/64 in units of δ⁶).
 5. Practical consequence for this circuit: at p = 1e-3 the two-qubit coherent term stays below 10% of the ideal logical error only for θ ≲ 0.053 rad, and it exceeds the ideal p² term whenever p ≲ 13·θ⁴.
 
 ## What is and is not new
@@ -30,7 +30,7 @@ Related work: Hines et al. (arXiv:2603.18457) show that coherent errors can rais
 
 | quantity | T-gate error δ | two-qubit error θ |
 |---|---|---|
-| floor exponent / coefficient | δ⁶, ≈ 19·δ⁶ (twirl ≈ 33× lower) | θ⁸, e.g. 2.6e-10 at θ = 0.02π |
+| floor exponent / coefficient | δ⁶, ≈ 19·δ⁶ (twirl 35× lower: 1225/64 vs 35/64) | θ⁸, e.g. 2.6e-10 at θ = 0.02π |
 | first-order exponent | δ⁴, ≈ 71·δ⁴ | θ⁴, ≈ 5.8·θ⁴ |
 | twirl first-order coefficient | 10.1·δ⁴ | 2.41·θ⁴ |
 | exact / twirl at first order | exactly 7 (all contributing faults) | 2.4 average, per fault 0 to 7.7 |

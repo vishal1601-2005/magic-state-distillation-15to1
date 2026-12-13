@@ -98,3 +98,10 @@ def test_cz_circuit_exact_results_stored():
     assert abs(fl["floor"] - json.load(open("scripts/published_zz_full.json"))["coh_floor"][1]) / fl["floor"] < 1e-4     # same ideal unitary as the CX circuit
     q = math.sin(0.02 * math.pi / 2) ** 2
     assert 1.8 < A["total"] / (q * q * pq["total"]) < 2.0
+
+
+def test_t_gate_floor_is_35_triples_in_phase():
+    import sys; sys.path.insert(0, "scripts")
+    import floor_triples_T as m
+    n, coh, inc = m.run()
+    assert n == 35 and abs(coh - 1225 / 64) < 1e-9 and abs(inc - 35 / 64) < 1e-9

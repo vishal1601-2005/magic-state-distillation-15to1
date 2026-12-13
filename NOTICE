@@ -1,0 +1,8 @@
+Third-party material
+
+The Stim circuit files in testdata/ were generated with the code of
+Gidney, Shutty and Jones (https://github.com/Strilanc/magic-state-cultivation),
+which is licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). Those files are not covered by
+the MIT license of this repository; they remain under the Apache License 2.0
+and are redistributed unchanged.

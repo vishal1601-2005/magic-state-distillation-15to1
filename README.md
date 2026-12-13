@@ -19,7 +19,7 @@ All results are for the distance-3 "inject + cultivate" circuit of Gidney, Shutt
 | Two-qubit over-rotation θ: floor / first-order term | ∝ θ⁸ / ∝ θ⁴ |
 | Exact ÷ Pauli-twirl first-order coefficient, T-gate error | **exactly 7** for every contributing fault |
 | Exact ÷ Pauli-twirl first-order coefficient, two-qubit error | 2.4 on average; per fault from 0 to 7.7 |
-| Pauli-twirl floor vs exact floor, T-gate error | twirl about 33× too low |
+| Pauli-twirl floor vs exact floor, T-gate error | twirl 35× too low (leading order) |
 | Two-qubit angle tolerance at *p* = 10⁻³ (coherent term < 10 % of ideal error) | θ ≲ 0.053 rad |
 
 The exponents follow from the smallest Pauli-insertion sets that cause an undetected logical error, which Stim can search for (`scripts/insertion_distance.py`, `scripts/one_fault_distance.py`). The constant factors are explained by an amplitude-level decomposition: coherent errors add the amplitudes of failing configurations within a measurement record, the twirl adds their probabilities. See [NOTE.md](NOTE.md) for the method, related work and limits.
@@ -81,6 +81,10 @@ The circuits in `testdata/` were generated with the code of Gidney, Shutty and J
 - *QuasiStim*, arXiv:2610.15975.
 - Chan et al., *Diagnosing and restoring the degraded fault distance of magic state cultivation*, arXiv:2609.17706.
 - *Clifft: fast exact simulation of near-Clifford quantum circuits*, arXiv:2604.27058.
+
+## License
+
+MIT (see `LICENSE`). The circuit files in `testdata/` are Apache-2.0 (see `NOTICE`).
 
 ## Citation
 

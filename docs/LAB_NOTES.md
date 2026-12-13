@@ -194,7 +194,7 @@ Every T / T† in the published d=3 circuit is given a Z-rotation error δ (`scr
 | exact / twirl at first order | 7.1× | 7.5× | 8.9× |
 
 * Same-sign errors and "T† is the exact inverse of T" give identical numbers (a conjugation symmetry of this circuit).
-* The twirl underestimates the p=0 floor ~33× (same δ⁶ scaling, so the gap is a constant factor). At first order in p both the exact
+* The twirl underestimates the p=0 floor 35× at leading order (34–35× at the tested δ) (same δ⁶ scaling, so the gap is a constant factor). At first order in p both the exact
   and the twirl terms scale as δ⁴ (c1 = 0 for the ideal circuit, fault distance 2; the twirl's p·q coupling vanishes, so its leading
   term is p·q²); the exact term is 7–9× larger than the twirl's. (An earlier version said the twirl "misses this term entirely";
   that was wrong, it came from not computing the twirl's p·q² term.)

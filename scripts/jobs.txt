@@ -2,4 +2,5 @@
 #cz_t PYTHONPATH=. python scripts/cz_t_study.py pqq floor c2 A
 #interference_T PYTHONPATH=. python scripts/interference_T.py
 #interference_ZX PYTHONPATH=. python scripts/interference_ZX.py
-cz_si1000 NOISE=si1000 PYTHONPATH=. python scripts/cz_t_study.py pqq floor A c2
+#cz_si1000 NOISE=si1000 PYTHONPATH=. python scripts/cz_t_study.py pqq floor A c2
+cz_comb PYTHONPATH=. python scripts/cz_combined_study.py A_T A_both

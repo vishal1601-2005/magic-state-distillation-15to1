@@ -12,7 +12,7 @@
 \maketitle
 
 \begin{abstract}
-We compute exactly the logical error of the distance-three magic-state cultivation circuit of Gidney, Shutty and Jones with a real $T$ gate, in the presence of coherent over-rotation errors and uniform depolarising noise. The simulator branches the state vector over all measurement outcomes and is restricted to the fault sets that can reach an accepted outcome. Without coherent error it reproduces the published second-order coefficient $32/75$. A $T$-gate rotation error $\delta$ produces a noise floor $\pL=\tfrac{1225}{64}\delta^6$ per accepted shot; the Pauli-twirled model of the same error gives $\tfrac{35}{64}\delta^6$, a factor $35$ lower. The term linear in the depolarising rate $p$ scales as $\delta^4$ in both models, and the exact coefficient exceeds the twirled one by exactly $7$ for each of the 107 faults that contribute. For an over-rotation after each two-qubit gate with angle $\theta$, the first-order coefficient is $5.8\,\theta^4$ against $2.4\,\theta^4$ for the twirl, the floor scales as $\theta^8$, and the per-fault ratio ranges from $0$ to $7.7$. The same analysis on a CZ-compiled circuit gives $8.1\,\theta^4$ against $4.3\,\theta^4$. At $p=10^{-3}$ the coherent term amounts to about $20\%$ of the ideal second-order logical error for $\theta=0.02\pi$ on the CX circuit.
+We compute exactly the logical error of the distance-three magic-state cultivation circuit of Gidney, Shutty and Jones with a real $T$ gate, in the presence of coherent over-rotation errors and uniform depolarising noise. The simulator branches the state vector over all measurement outcomes and is restricted to the fault sets that can reach an accepted outcome. Without coherent error it reproduces the published second-order coefficient $32/75$. A $T$-gate rotation error $\delta$ produces a noise floor $\pL=\tfrac{1225}{64}\delta^6$ per accepted shot; the Pauli-twirled model of the same error gives $\tfrac{35}{64}\delta^6$, a factor $35$ lower. The term linear in the depolarising rate $p$ scales as $\delta^4$ in both models, and the exact coefficient exceeds the twirled one by exactly $7$ for each of the 107 faults that contribute. For an over-rotation after each two-qubit gate with angle $\theta$, the first-order coefficient is $5.8\,\theta^4$ against $2.4\,\theta^4$ for the twirl, the floor scales as $\theta^8$, and the per-fault ratio ranges from $0$ to $7.7$. The same analysis on a CZ-compiled circuit gives $8.1\,\theta^4$ against $4.3\,\theta^4$. At $p=10^{-3}$ the coherent term amounts to about $20\%$ of the ideal second-order logical error for $\theta=0.02\pi$ on the CX circuit. When both error types act together, the floor is not the sum of the separate floors: insertion sets that mix one $T$-gate insertion with two two-qubit insertions fail, and at $\delta=0.02$, $\theta=0.02\pi$ the combined floor is about $50$ times the sum, while the first-order coefficient is $40\%$ above additive.
 \end{abstract}
 
 \section{Introduction}
@@ -130,6 +130,33 @@ The CZ circuit has 3581 faults. With the same probability $p$ at every location 
 \subsection{Hardware-style noise}
 
 The generated CZ circuit carries the si1000 noise model at $p_0=10^{-3}$: in this circuit two-qubit gates fail with probability $p$, idle locations with $p/10$, a few single-qubit locations with $p$ or $2p$, resets with $2p$, and measurements with $5p$. We reweight each fault by its probability in the circuit file divided by $p_0$ and repeat the calculation on the CZ circuit at $\theta=0.02\pi$. The second-order coefficient is $c_2=0.585=117/200$ and the twirl coefficient $c_{pqq}=35.33$. The floor does not involve ordinary faults and is unchanged, $B=2.6365\times10^{-10}$. The first-order coefficient is $A=6.351\times10^{-5}=4.08\,\theta^4$, against $2.21\,\theta^4$ for the twirl, a ratio of $1.85$. The ratio is $1.88$ with uniform noise, so it is essentially independent of the noise weighting. At $p=10^{-3}$ the coherent first-order term is $10.9\%$ of the ideal $c_2p^2$, with a crossover at $p^\ast=1.09\times10^{-4}$, and the exact logical error exceeds the twirl's by $4.7\%$. The structure of the factors 35 and 7 for $T$-gate errors depends only on the fault signatures, not on the weights.
+
+\subsection{Combined $T$-gate and two-qubit errors}
+
+Both error types act together in hardware. On the CZ circuit with si1000 weights we apply the $T$-gate error $\delta$ and the two-qubit over-rotation $\theta$ simultaneously. The floor is then not the sum of the separate floors. At $\delta=0.02$ and $\theta=0.02\pi$ it is $7.38\times10^{-8}$, whereas $\delta$ alone gives $1.22\times10^{-9}$ and $\theta$ alone $2.64\times10^{-10}$, a combined floor about $50$ times the sum.
+
+The cause is a class of mixed insertion sets. One $T$-gate insertion together with two two-qubit insertions forms an undetected logical error in 44 sets, whereas there is none with one insertion of each type and none with two $T$ insertions and one two-qubit insertion. Each such set has three insertions, as the pure $T$ sets do, but two of its factors are the larger two-qubit angle. The amplitudes then scale as $\delta^3$ (35 pure $T$ triples), $\delta\theta^2$ (44 mixed sets), and $\theta^4$ (108 pure two-qubit sets), and the floor is
+\begin{equation}
+B(\delta,\theta)=\sum_{\text{records}}\bigl|c_{30}\,\delta^3+c_{12}\,\delta\theta^2+c_{04}\,\theta^4\bigr|^2,
+\end{equation}
+with the coefficients $c_{ij}$ computed exactly as sums over the failing sets in each record. The mixed class gives a floor $\propto\delta^2\theta^4$ and a cross term with the pure $T$ amplitude proportional to $\delta^4\theta^2$. Table~\ref{tab:mixed} compares this leading-order expression with the exact floor on a grid. They agree within $0.1\%$ at the smallest angles, within $1\%$ at $\delta=0.01$, $\theta=0.01\pi$, and within $4\%$ at $\delta=0.02$, $\theta=0.02\pi$, which also confirms the relative sign of the two amplitudes.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\delta$ & $\theta/\pi$ & exact & leading order & $(\delta\text{ only})+(\theta\text{ only})$\\
+\midrule
+0.005 & 0.0025 & $2.506\times10^{-12}$ & $2.505\times10^{-12}$ & $3.1\times10^{-13}$\\
+0.01 & 0.01 & $1.320\times10^{-9}$ & $1.308\times10^{-9}$ & $2.0\times10^{-11}$\\
+0.02 & 0.02 & $7.382\times10^{-8}$ & $7.669\times10^{-8}$ & $1.5\times10^{-9}$\\
+\bottomrule
+\end{tabular}
+\caption{Floor with $T$-gate and two-qubit errors acting together on the CZ circuit (si1000 weights). The last column is the sum of the floors with each error acting alone.}
+\label{tab:mixed}
+\end{table}
+
+The first-order term shows the same effect more weakly. At $\delta=0.02$, $\theta=0.02\pi$ the coefficient is $A=1.031\times10^{-4}$, against $9.95\times10^{-6}$ for $\delta$ alone and $6.351\times10^{-5}$ for $\theta$ alone, whose sum is $7.35\times10^{-5}$; the combined coefficient is $40\%$ larger than the sum. At $p=10^{-3}$ the coherent term is then $17.6\%$ of the ideal $c_2p^2$, where the separate terms would give $12.6\%$. A budget that assigns each error type its own tolerance and adds the contributions therefore underestimates both the floor and the first-order term.
 
 \subsection{Consequences}
 

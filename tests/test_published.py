@@ -121,3 +121,11 @@ def test_si1000_weights_scale_with_circuit_probabilities():
     ws = {round(f[2], 5) for f in PairFilter(Sim(P, p0=0.001)).faults}
     assert ws == {0.03333, 0.06667, 0.66667, 0.33333, 2.0, 5.0}
     assert {round(f[2], 5) for f in PairFilter(Sim(P)).faults} == {0.33333, 0.06667, 1.0}
+
+
+def test_mixed_floor_leading_order_matches_exact_grid_at_small_angles():
+    import json
+    pred = json.load(open("results/mixed_floor.json"))["predicted_floor"]
+    grid = {(g["delta"], g["theta_over_pi"]): g["floor"] for g in json.load(open("results/mixed_floor_grid.json"))}
+    assert abs(pred["0.005_0.0025"] / grid[(0.005, 0.0025)] - 1) < 0.01
+    assert abs(pred["0.01_0.01"] / grid[(0.01, 0.01)] - 1) < 0.02

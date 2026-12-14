@@ -65,6 +65,7 @@ Run from the repository root with `PYTHONPATH=.`. Times are for 2 CPU cores.
 | Interference decomposition | `python scripts/interference_T.py`, `interference_ZX.py` | about 15 min each |
 | Insertion distances | `python scripts/insertion_distance.py <circuit>`, `one_fault_distance.py <circuit>` | seconds to minutes |
 | CZ-gate circuit (real T) | `bash scripts/resume_all.sh` | many hours, resumable |
+| First-order law for both errors (amplitude classes) | `PYTHONPATH=. python scripts/first_order_classes.py` | about 35 min, resumable |
 | T-gate and two-qubit errors together (CZ, si1000) | `PYTHONPATH=. python scripts/cz_combined_study.py` and `python scripts/mixed_floor.py` | about 4 h, resumable |
 | CZ circuit, si1000 weights (`NOISE=si1000`) | `NOISE=si1000 PYTHONPATH=. python scripts/cz_t_study.py` | about 4 h, resumable |
 

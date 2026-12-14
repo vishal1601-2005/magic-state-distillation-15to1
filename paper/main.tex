@@ -156,7 +156,13 @@ $\delta$ & $\theta/\pi$ & exact & leading order & $(\delta\text{ only})+(\theta\
 \label{tab:mixed}
 \end{table}
 
-The first-order term shows the same effect more weakly. At $\delta=0.02$, $\theta=0.02\pi$ the coefficient is $A=1.031\times10^{-4}$, against $9.95\times10^{-6}$ for $\delta$ alone and $6.351\times10^{-5}$ for $\theta$ alone, whose sum is $7.35\times10^{-5}$; the combined coefficient is $40\%$ larger than the sum. At $p=10^{-3}$ the coherent term is then $17.6\%$ of the ideal $c_2p^2$, where the separate terms would give $12.6\%$. A budget that assigns each error type its own tolerance and adds the contributions therefore underestimates both the floor and the first-order term.
+The first-order term shows the same effect more weakly, and it can be predicted from the same amplitude classes. At $\delta=0.02$, $\theta=0.02\pi$ the coefficient is $A=1.031\times10^{-4}$, against $9.95\times10^{-6}$ for $\delta$ alone and $6.351\times10^{-5}$ for $\theta$ alone, whose sum is $7.35\times10^{-5}$; the combined coefficient is $40\%$ larger than the sum. At $p=10^{-3}$ the coherent term is then $17.6\%$ of the ideal $c_2p^2$, where the separate terms would give $12.6\%$. The first-order term follows from the same expansion. For each fault we sum the accepted amplitudes of the insertion classes $(2\,T,0)$, $(1\,T,1\,ZZ)$ and $(0,2\,ZZ)$ per measurement record, which gives, to leading order,
+\begin{equation}
+A(\delta,\theta)=W_{00}\,\delta^4+W_{11}\,\delta^2\theta^2+2W_{02}\,\delta^2\theta^2+W_{22}\,\theta^4 ,
+\end{equation}
+with $W_{00}=61.96$, $W_{22}=4.387$, $W_{11}=1.148$ and $W_{02}=147/16=9.1875$ in this circuit; the entries $W_{01}$ and $W_{12}$ vanish. The cross term is dominated by $2W_{02}=18.4$, the interference between the $\delta^2$ amplitude of $T$-gate pairs and the $\theta^2$ amplitude of two-qubit pairs within the same records; the class that truly mixes one $T$ and one two-qubit insertion contributes only $W_{11}=1.15$. The expression gives $9.91\times10^{-6}$ for $\delta=0.02$ alone against the exact $9.95\times10^{-6}$, $1.09\times10^{-4}$ for both at $(0.02,0.02\pi)$ against the exact $1.03\times10^{-4}$, and a value of $6.82\times10^{-6}$ for $(0.01,0.01\pi)$ that was fixed before the exact calculation, which gave $6.74\times10^{-6}$. Halving both angles changes $A$ by a factor of $15.3$, an exponent of $3.94$. The expression is high by $6\%$ at the larger point because of higher orders in the angles, and by $8\%$ for the two-qubit error alone.
+
+A budget that assigns each error type its own tolerance and adds the contributions therefore underestimates both the floor and the first-order term.
 
 \subsection{Consequences}
 

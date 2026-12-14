@@ -3,4 +3,5 @@
 #interference_T PYTHONPATH=. python scripts/interference_T.py
 #interference_ZX PYTHONPATH=. python scripts/interference_ZX.py
 #cz_si1000 NOISE=si1000 PYTHONPATH=. python scripts/cz_t_study.py pqq floor A c2
-cz_comb PYTHONPATH=. python scripts/cz_combined_study.py A_T A_both
+#cz_comb PYTHONPATH=. python scripts/cz_combined_study.py A_T A_both
+first_order bash -c "PYTHONPATH=. python scripts/first_order_classes.py && PYTHONPATH=. python scripts/cz_combined_study.py A_both_small"

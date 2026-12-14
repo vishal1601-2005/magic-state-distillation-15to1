@@ -129,3 +129,12 @@ def test_mixed_floor_leading_order_matches_exact_grid_at_small_angles():
     grid = {(g["delta"], g["theta_over_pi"]): g["floor"] for g in json.load(open("results/mixed_floor_grid.json"))}
     assert abs(pred["0.005_0.0025"] / grid[(0.005, 0.0025)] - 1) < 0.01
     assert abs(pred["0.01_0.01"] / grid[(0.01, 0.01)] - 1) < 0.02
+
+
+def test_first_order_classes_reproduce_exact_combined_coefficient():
+    import json, sys, numpy as np; sys.path.insert(0, "."); 
+    from scripts.first_order_classes import total, predict
+    W = total()
+    assert abs(W[0, 2] - 147 / 16) < 1e-9 and abs(W[0, 1]) < 1e-12 and abs(W[1, 2]) < 1e-12
+    exact = json.load(open("results/cz_comb/A_both_small.json"))["total"]
+    assert abs(predict(0.01, 0.01 * np.pi, W) / exact - 1) < 0.02

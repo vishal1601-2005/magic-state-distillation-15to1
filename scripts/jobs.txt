@@ -1,4 +1,5 @@
 # name command   (one job per line; each command must be resumable)
-cz_t PYTHONPATH=. python scripts/cz_t_study.py pqq floor c2 A
-interference_T PYTHONPATH=. python scripts/interference_T.py
-interference_ZX PYTHONPATH=. python scripts/interference_ZX.py
+#cz_t PYTHONPATH=. python scripts/cz_t_study.py pqq floor c2 A
+#interference_T PYTHONPATH=. python scripts/interference_T.py
+#interference_ZX PYTHONPATH=. python scripts/interference_ZX.py
+cz_si1000 NOISE=si1000 PYTHONPATH=. python scripts/cz_t_study.py pqq floor A c2

@@ -8,8 +8,9 @@ Usage: PYTHONPATH=. python scripts/cz_t_study.py [stage ...]   (default: all sta
 import sys, json, os, itertools, collections, numpy as np
 from magic15.published import Sim, PairFilter, signature
 from magic15.checkpoint import resumable_sum
-P = "testdata/cz/gidney_cz_d3_si1000_p0.001_Yproxy.stim"; OUT = "results/cz_t"; os.makedirs(OUT, exist_ok=True)
-S = Sim(P); PF = PairFilter(S); F = PF.faults; CZ = [i for i, o in enumerate(S.ops) if o[0] == "CZ"]
+P = "testdata/cz/gidney_cz_d3_si1000_p0.001_Yproxy.stim"; SI = os.environ.get("NOISE") == "si1000"   # NOISE=si1000: weight each location by its probability in the circuit file / 0.001
+OUT = "results/cz_t_si1000" if SI else "results/cz_t"; os.makedirs(OUT, exist_ok=True)
+S = Sim(P, p0=0.001 if SI else None); PF = PairFilter(S); F = PF.faults; CZ = [i for i, o in enumerate(S.ops) if o[0] == "CZ"]
 THETAS = [0.02 * np.pi]   # a second angle (0.01 pi) can be added; ~4.5 h each
 TH = [0.0]
 def pair_cands(): return [(a, b) for a in range(len(F)) for b in range(a + 1, len(F)) if PF.cls[a] == PF.cls[b] and F[a][0] != F[b][0]]

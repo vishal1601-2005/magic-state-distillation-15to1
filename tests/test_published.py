@@ -113,3 +113,11 @@ def test_t_signatures_are_gf2_4_and_give_35_and_7():
     r = g.run()
     assert r["distinct"] == 15 and r["rank"] == 4 and r["covers"] and r["triples"] == 35
     assert r["pairs"] == {(False, 0): 489, (True, 7): 107}
+
+
+def test_si1000_weights_scale_with_circuit_probabilities():
+    from magic15.published import Sim, PairFilter
+    P = "testdata/cz/gidney_cz_d3_si1000_p0.001_Yproxy.stim"
+    ws = {round(f[2], 5) for f in PairFilter(Sim(P, p0=0.001)).faults}
+    assert ws == {0.03333, 0.06667, 0.66667, 0.33333, 2.0, 5.0}
+    assert {round(f[2], 5) for f in PairFilter(Sim(P)).faults} == {0.33333, 0.06667, 1.0}

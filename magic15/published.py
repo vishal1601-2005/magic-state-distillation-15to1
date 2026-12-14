@@ -20,12 +20,14 @@ NQ = 15
 OMEGA = np.exp(1j * np.pi / 4)
 
 
-def parse(path, t_gates=True):
-    """-> ops, detectors (list of record-index lists), n_records. Noise ops carry their per-fault weights (location probability = p)."""
+def parse(path, t_gates=True, p0=None):
+    """-> ops, detectors (list of record-index lists), n_records. Noise ops carry their per-fault weights. Default: every location has probability p.
+    With p0 given, a location with probability q in the circuit file gets weight q/p0 (e.g. si1000 at p0 = 0.001: two-qubit 1, single-qubit idle 0.1, measurement 5)."""
     c = stim.Circuit.from_file(path); ops = []; nrec = 0; dets = []; obs = []
     def add_nf(qs, codes, w): ops.append(("NF", tuple(qs), codes, w))
     for inst in c.flattened():
         n = inst.name; ts = inst.targets_copy(); a = inst.gate_args_copy(); q = [t.value for t in ts if not t.is_combiner]
+        sc = (a[0] / p0) if (p0 and a) else 1.0
         if n == "OBSERVABLE_INCLUDE": obs += [nrec + t.value for t in ts]; continue
         if n in ("QUBIT_COORDS", "TICK", "SHIFT_COORDS"): continue
         if n == "R":
@@ -47,17 +49,17 @@ def parse(path, t_gates=True):
         elif n == "SQRT_X_DAG":                  # H S_DAG H; in the css circuit this is the single S_DAG that becomes T_DAG in the real-T circuit
             for x in q: ops += [("H", x), (("TD" if t_gates else "S_DAG"), x), ("H", x)]
         elif n == "X_ERROR":
-            for x in q: add_nf([x], [(1,)], 1.0)
+            for x in q: add_nf([x], [(1,)], sc)
         elif n == "Z_ERROR":
-            for x in q: add_nf([x], [(3,)], 1.0)
+            for x in q: add_nf([x], [(3,)], sc)
         elif n == "DEPOLARIZE1":
-            for x in q: add_nf([x], [(k,) for k in (1, 2, 3)], 1 / 3)
+            for x in q: add_nf([x], [(k,) for k in (1, 2, 3)], sc / 3)
         elif n == "DEPOLARIZE2":
-            for i in range(0, len(q), 2): add_nf(q[i:i + 2], [(a_, b_) for a_ in range(4) for b_ in range(4) if a_ or b_], 1 / 15)
+            for i in range(0, len(q), 2): add_nf(q[i:i + 2], [(a_, b_) for a_ in range(4) for b_ in range(4) if a_ or b_], sc / 15)
         elif n in ("M", "MX"):
             for x in q:
                 if n == "MX": ops.append(("H", x))
-                ops.append(("M", x, bool(a and a[0] > 0))); nrec += 1
+                ops.append(("M", x, sc if (a and a[0] > 0) else 0.0)); nrec += 1
                 if n == "MX": ops.append(("H", x))
         elif n == "MPP":
             prods = []; cur = []
@@ -89,13 +91,13 @@ def locations(ops):
     out = []
     for i, o in enumerate(ops):
         if o[0] == "NF": out.append((i, len(o[2]), o[3]))
-        elif o[0] == "M" and o[2]: out.append((i, 1, 1.0))
+        elif o[0] == "M" and o[2]: out.append((i, 1, float(o[2])))
     return out
 
 
 class Sim:
-    def __init__(self, path, t_gates=True, t_err=(0.0, 0.0)):
-        self.ops, self.dets, self.nrec, self.obs = parse(path, t_gates)
+    def __init__(self, path, t_gates=True, t_err=(0.0, 0.0), p0=None):
+        self.ops, self.dets, self.nrec, self.obs = parse(path, t_gates, p0)
         self.det_at = {}                                           # record index -> detectors that complete there
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
         self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}

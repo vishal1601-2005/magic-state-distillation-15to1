@@ -105,3 +105,11 @@ def test_t_gate_floor_is_35_triples_in_phase():
     import floor_triples_T as m
     n, coh, inc = m.run()
     assert n == 35 and abs(coh - 1225 / 64) < 1e-9 and abs(inc - 35 / 64) < 1e-9
+
+
+def test_t_signatures_are_gf2_4_and_give_35_and_7():
+    import sys; sys.path.insert(0, "scripts")
+    import t_geometry as g
+    r = g.run()
+    assert r["distinct"] == 15 and r["rank"] == 4 and r["covers"] and r["triples"] == 35
+    assert r["pairs"] == {(False, 0): 489, (True, 7): 107}

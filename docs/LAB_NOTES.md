@@ -276,7 +276,7 @@ these amplitudes before squaring; the Pauli twirl adds their probabilities. Eval
 
 * **T-gate rotation error (Z after each of the 15 T/T† gates).** Exact coefficient of δ⁴: 70.8458 (the full exact run at δ = 0.02 gives 71.7, the ~1% difference being higher order); twirl coefficient 10.1208 (= c_pqq/16, which equals the independently computed
   twirl term). **The ratio is exactly 7.000 for each of the 107 contributing faults.** Each contributing fault has either 21 or 105 failing insertion pairs (probability weights 21/16 or 105/16 in units of δ⁴); they fall
-  into measurement records in groups of 7 pairs that add with equal phase, giving |Σ|² = 7 × Σ|·|². I did not derive why the group size is 7 (the 7 data qubits of the code are the obvious suspect).
+  into measurement records in groups of 7 pairs that add with equal phase, giving |Σ|² = 7 × Σ|·|². The group size 7 is the number of pairs of nonzero GF(2)^4 vectors summing to a fixed nonzero vector (see scripts/t_geometry.py); it is not the number of data qubits.
 * **Two-qubit error (Z_c X_t after every CX).** Exact coefficient of θ⁴: 5.829 (the exact runs give 5.75 at 0.01π and 5.41 at 0.02π; the trend toward 5.83 as θ → 0 is consistent); twirl 2.4135. The ratio is 2.415
   on average but **not uniform**: per fault it is 0 (complete destructive interference, 36 of 170 faults), between 0 and 1, exactly 1, about 2 (86 faults), 4, or 7.7. So for two-qubit errors the twirl can overestimate individual
   contributions as well as underestimate them; the net factor is a weighted mix.

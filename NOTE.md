@@ -51,7 +51,7 @@ The floor is identical in the two circuits (they implement the same ideal unitar
 
 ## Limits
 
-One code distance (d = 3), one circuit family, uniform error angles, Pauli noise otherwise. The first-order statements are leading order in the angle (the factor of 7 drifts to ≈ 9 by δ = 0.1). The d = 5 S-proxy insertion distances (floor ≤ θ¹⁸, first order ≥ θ⁸ with CZ gates) are for the Clifford proxy only and say nothing about the real-T circuit, whose Pauli fault distance is lower. A real-T d = 5 study needs a non-Clifford backend at a scale this work did not have. We do not explain why the group size is 7 in the T-gate interference.
+One code distance (d = 3), one circuit family, uniform error angles, Pauli noise otherwise. The first-order statements are leading order in the angle (the factor of 7 drifts to ≈ 9 by δ = 0.1). The d = 5 S-proxy insertion distances (floor ≤ θ¹⁸, first order ≥ θ⁸ with CZ gates) are for the Clifford proxy only and say nothing about the real-T circuit, whose Pauli fault distance is lower. A real-T d = 5 study needs a non-Clifford backend at a scale this work did not have. The factors 35 and 7 follow from the geometry of the T-gate signatures: they are the 15 nonzero vectors of GF(2)⁴ (35 zero-sum triples, 7 pairs summing to a given nonzero vector); see `scripts/t_geometry.py`. The in-phase addition of the 7 pairs is confirmed numerically, not derived.
 
 ## Reproducing
 

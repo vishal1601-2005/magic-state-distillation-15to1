@@ -1,0 +1,13 @@
+{
+ "T_positions": 53,
+ "rank_of_T_signatures_with_observable_bit": 15,
+ "floor": {
+  "w0": 5,
+  "minimal_sets": 1241
+ },
+ "first_order": {
+  "k": 4,
+  "set_fault_pairs": 6205,
+  "distinct_fault_signatures": 53
+ }
+}

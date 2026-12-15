@@ -17,6 +17,7 @@ The simulator branches the state vector over every measurement outcome and restr
 | Two-qubit over-rotation θ | floor ∝ θ⁸, linear-in-p term ∝ θ⁴; exact is about 1.9 to 2.4× the twirl on average, per fault from 0 to 7.7 |
 | Both errors together | the floor is **not additive**: at δ = 0.02, θ = 0.02π it is about 50× the sum of the two separate floors, because mixed insertion sets (1 T + 2 two-qubit) fail; the linear-in-p term is 40 % above additive |
 | Hardware-style weights (si1000) | the exact/twirl ratio is unchanged to 2 % (1.85 against 1.88 with uniform weights) |
+| T-gate error at d = 5 | from Clifford signatures: floor ∝ δ¹⁰ (1241 minimal sets, so exact/twirl ≤ 1241), linear-in-p term ∝ δ⁸; exponents and upper bounds, not rates |
 
 <p align="center">
 <img src="docs/img/fig_T_gate.png" width="88%" alt="T-gate rotation error: floor and linear-in-p coefficient, exact versus Pauli twirl">
@@ -57,6 +58,7 @@ Run from the repository root with `PYTHONPATH=.`. Times are for 2 CPU cores. Lon
 | Insertion distances (Stim) | `python scripts/insertion_distance.py <circuit>`, `one_fault_distance.py <circuit>` | seconds to minutes |
 | CZ-compiled circuit, uniform noise | `bash scripts/resume_all.sh` | many hours |
 | CZ circuit, si1000 weights | `NOISE=si1000 PYTHONPATH=. python scripts/cz_t_study.py` | about 4 h |
+| T-gate error at d = 3 and 5, signature level (no state vector) | `python scripts/signature_counts_T.py testdata/cz/gidney_cz_d5_si1000_p0.001_Yproxy.stim` | about 2 min |
 | Both errors together: floor classes | `PYTHONPATH=. python scripts/mixed_floor.py` | about 10 min |
 | Both errors together: first-order classes | `PYTHONPATH=. python scripts/first_order_classes.py` | about 35 min |
 | Both errors together: exact first-order runs | `PYTHONPATH=. python scripts/cz_combined_study.py` | about 4 h per point |

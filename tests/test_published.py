@@ -138,3 +138,13 @@ def test_first_order_classes_reproduce_exact_combined_coefficient():
     assert abs(W[0, 2] - 147 / 16) < 1e-9 and abs(W[0, 1]) < 1e-12 and abs(W[1, 2]) < 1e-12
     exact = json.load(open("results/cz_comb/A_both_small.json"))["total"]
     assert abs(predict(0.01, 0.01 * np.pi, W) / exact - 1) < 0.02
+
+
+def test_signature_counts_T_distance3_matches_exact_and_distance5_stored():
+    import sys, json; sys.path.insert(0, "scripts")
+    import signature_counts_T as m
+    r = m.analyse("testdata/cz/gidney_cz_d3_si1000_p0.001_Yproxy.stim")
+    assert r["floor"] == {"w0": 3, "minimal_sets": 35}
+    assert r["first_order"] == {"k": 2, "set_fault_pairs": 105, "distinct_fault_signatures": 15}   # 15 signatures x 7 pairs
+    d5 = json.load(open("results/signature_counts_T_d5.json"))
+    assert d5["T_positions"] == 53 and d5["floor"] == {"w0": 5, "minimal_sets": 1241} and d5["first_order"]["k"] == 4

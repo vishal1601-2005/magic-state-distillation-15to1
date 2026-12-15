@@ -69,3 +69,23 @@ First-order law (scripts/first_order_classes.py, results/first_order_classes.jso
 
 ## QuasiStim comparison at their stated parameters (stages 1-2, p = 5e-4, θ = 0.02π, "about 6x")
 Our total exact/twirl ratios there: 1.19 (CX, uniform), 1.05 (CZ, uniform), 1.09 (CZ, si1000). Unresolved; would need their circuit and the definition of the compared quantity.
+
+## Exact all-orders T-gate floor at d=3 (Hamming code) and calibration tolerances
+
+**Closed form.** With T = S(aI + bZ), the Z-insertion sets that reach the all-quiet record form the kernel of the detector map on the 15 T positions: the [15,11] Hamming code (dual: simplex, all nonzero words weight 8). `scripts/kernel_phase_d3.py` checks all 2048 terms exhaustively: each S-proxy output equals psi (|M| even) or a fixed orthogonal state W (|M| odd), phase +1 (`results/kernel_phase_d3.json`). MacWilliams then gives A0+A1 = (1+15e^{8iδ})/16, A0−A1 = u^7(u^8+15)/16, u = e^{-iπ/4}e^{iδ}, and
+
+    ε(δ) = 1 − [cos(15δ/2) + 15 cos(δ/2)]² / (226 + 30 cos 8δ) = (1225/64) δ⁶ + O(δ⁸)
+
+(accepted mass (226+30cos 8δ)/256). It matches the exact floors 1.224e-9, 2.976e-7, 1.876e-5 at δ = 0.02, 0.05, 0.1. Twirl: ε_tw = [1+15c⁸−c¹⁵−15c⁷] / [2(1+15c⁸)], c = cos δ = (35/64)δ⁶. The 35 is the number of weight-3 words of the Hamming code, adding coherently. `scripts/floor_macwilliams.py` evaluates the same sums from Clifford signatures only.
+
+**Not extended to d=5.** Applying the same signature-level formula to the d=5 circuit fails its own consistency check (accepted mass at δ→0 is 0.25, not 1; floor scales as δ⁶, contradicting the δ¹⁰ signature count), so the sign/normalisation property is not established there and nothing is claimed.
+
+**Calibration tolerances** (`scripts/design_rule.py`, CZ si1000, E = A p + F ≤ 0.1·c₂p², c₂ = 0.585; F = vᵀGv, v = (δ³, δθ², θ⁴), G fitted to the 16-point grid with 3e-15 residual):
+
+| p | δ_max | θ_max/π | joint δ=θ | additive-estimate joint | exact excess / target at half-budget pair |
+|---|---|---|---|---|---|
+| 1e-4 | 0.0153 | 0.0108 | 0.0132 | 0.0152 | 4.8 |
+| 3e-4 | 0.0210 | 0.0142 | 0.0184 | 0.0208 | 3.6 |
+| 1e-3 | 0.0294 | 0.0192 | 0.0261 | 0.0290 | 2.8 |
+
+Splitting the budget equally between the two sources gives a floor 16–20× the sum of the separate floors. Tolerances scale as p^{1/4}.

@@ -6,6 +6,9 @@ Pauli-twirled noise models are how magic-state protocols are normally simulated.
 
 The simulator branches the state vector over every measurement outcome and restricts the sum to the fault sets that can reach an accepted outcome. Without coherent error it reproduces the published second-order coefficient 32/75 (Wan and Zapirain, arXiv:2609.18922).
 
+
+**Newer results.** The d=3 T-gate floor has an exact closed form to all orders in the angle, from the Hamming-code structure of the undetected insertion sets (`scripts/floor_macwilliams.py`), and the combined T-gate plus two-qubit error is not additive; `scripts/design_rule.py` gives joint calibration tolerances (e.g. delta <= 0.029 rad or theta <= 0.019 pi alone, and a smaller joint region, for coherent error <= 10% of c2 p^2 at p = 1e-3). See `NOTE.md` and the paper.
+
 ## What it finds
 
 | | Result |

@@ -148,3 +148,32 @@ def test_signature_counts_T_distance3_matches_exact_and_distance5_stored():
     assert r["first_order"] == {"k": 2, "set_fault_pairs": 105, "distinct_fault_signatures": 15}   # 15 signatures x 7 pairs
     d5 = json.load(open("results/signature_counts_T_d5.json"))
     assert d5["T_positions"] == 53 and d5["floor"] == {"w0": 5, "minimal_sets": 1241} and d5["first_order"]["k"] == 4
+
+def test_kernel_phases_d3_all_plus_one_and_hamming_weights():
+    d = json.load(open("results/kernel_phase_d3.json"))
+    assert d["kernel_size"] == 2048 and d["all_phases_plus_one_and_flip_equals_weight_parity"]
+    assert d["weight_distribution"]["3"] == 35 and d["weight_distribution"]["4"] == 105     # [15,11] Hamming code
+
+def test_closed_form_floor_matches_exact_and_code_duality():
+    import numpy as np, sys
+    sys.path.insert(0, "scripts")
+    import floor_macwilliams as fm
+    tab = fm.tables("testdata/cz/gidney_cz_d3_si1000_p0.001_Yproxy.stim")
+    assert tab[1] == 4                                                   # simplex dual, 2^4 words
+    exact = {0.02: 1.224e-9, 0.05: 2.976e-7, 0.1: 1.876e-5}              # exact simulation
+    for d, e in exact.items():
+        eps = 1 - (np.cos(7.5 * d) + 15 * np.cos(d / 2)) ** 2 / (226 + 30 * np.cos(8 * d))
+        assert abs(eps / e - 1) < 2e-3 and abs(fm.eps_exact(tab, d)[0] / eps - 1) < 1e-6
+    d = 1e-2; c = np.cos(d)
+    tw = (1 + 15 * c ** 8 - c ** 15 - 15 * c ** 7) / (2 * (1 + 15 * c ** 8))
+    assert abs(fm.eps_twirl(tab, 0.1) / ((1 + 15 * np.cos(.1) ** 8 - np.cos(.1) ** 15 - 15 * np.cos(.1) ** 7) / (2 * (1 + 15 * np.cos(.1) ** 8))) - 1) < 1e-6
+    assert abs(tw / (35 / 64 * d ** 6) - 1) < 0.02
+    assert abs(fm.eps_exact(tab, d)[0] / (1225 / 64 * d ** 6) - 1) < 0.02
+
+def test_design_rule_tolerances():
+    import sys; sys.path.insert(0, "."); import scripts.design_rule as dr
+    o = json.load(open("results/design_rule.json"))["0.1_0.001"]
+    assert abs(o["delta_only"] - 0.0294) < 5e-4 and abs(o["theta_only_over_pi"] - 0.0192) < 5e-4
+    assert 2.5 < o["exact_over_target_at_half_budget_pair"] < 3.1
+    assert o["floor_exact_at_half_budget_pair"] / o["floor_additive_at_half_budget_pair"] > 10
+    assert abs(dr.F(0.02, 0.02 * 3.141592653589793) / 7.669e-8 - 1) < 1e-3

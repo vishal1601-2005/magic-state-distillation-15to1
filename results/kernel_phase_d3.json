@@ -1,0 +1,18 @@
+{
+ "kernel_size": 2048,
+ "all_phases_plus_one_and_flip_equals_weight_parity": true,
+ "weight_distribution": {
+  "0": 1,
+  "3": 35,
+  "4": 105,
+  "5": 168,
+  "6": 280,
+  "7": 435,
+  "8": 435,
+  "9": 280,
+  "10": 168,
+  "11": 105,
+  "12": 35,
+  "15": 1
+ }
+}

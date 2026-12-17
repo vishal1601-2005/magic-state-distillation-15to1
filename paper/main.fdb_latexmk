@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797368503.58823 "main.tex" "main.pdf" "main" 1797368504.00922 0
+["pdflatex"] 1797498053.08339 "main.tex" "main.pdf" "main" 1797498053.63537 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1796278798 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1796278798 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
@@ -116,6 +116,7 @@
   "/usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb" 1254269338 30388 702fae6a5f0e6e9c48a1d872b442ffcf ""
   "/usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb" 1254269338 30696 2654571912f9cd384da9f7cb8a60c568 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb" 1254269338 31113 04b711c9a4c7f8cb4ed784c6fc4cc1c5 ""
+  "/usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb" 1254269338 30789 be3ebdf20b6442cc4aaf81a81e17daf4 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb" 1254269338 30635 833ec815d446ec453a4913fc26d24cbc ""
   "/usr/share/texmf/fonts/type1/public/lm/lmr10.pfb" 1255129361 119235 f35b44530a1d90eb90fe15d9cba67ea0 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmr12.pfb" 1255129361 113634 f99c44d58bae0863375faf0e1d74d612 ""
@@ -142,9 +143,9 @@
   "figures/fig_T_gate.pdf" 1797155975.5911 29272 b3e9053f1ecfbdb56e2a3cd35b934d8f ""
   "figures/fig_interference.pdf" 1797155976.0471 16973 43946d142b0657010662ceda0f23c437 ""
   "figures/fig_two_qubit.pdf" 1797155975.9151 28993 e56622c91dfabcf6ab9a1722fa878ea8 ""
-  "main.aux" 1797368503.9389 8968 3d83530ea67b67999676a42189ea7c11 "pdflatex"
-  "main.out" 1797368503.9389 2900 e80dbc895e32742e6c5efb9092748b11 "pdflatex"
-  "main.tex" 1797368502.85808 37411 c548e4c6ff7ec606006f52e3110c89f2 ""
+  "main.aux" 1797498053.5388 9255 d0deb865ed035efdcaaea7ca58910a69 "pdflatex"
+  "main.out" 1797498053.5388 3280 99d3e15e1320ac14a5119fc1a0c3b3f1 "pdflatex"
+  "main.tex" 1797498052.98519 41286 acede274df45e18f3f1c85c3fd710e43 ""
   (generated)
   "main.aux"
   "main.log"

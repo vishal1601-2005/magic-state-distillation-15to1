@@ -177,3 +177,26 @@ def test_design_rule_tolerances():
     assert 2.5 < o["exact_over_target_at_half_budget_pair"] < 3.1
     assert o["floor_exact_at_half_budget_pair"] / o["floor_additive_at_half_budget_pair"] > 10
     assert abs(dr.F(0.02, 0.02 * 3.141592653589793) / 7.669e-8 - 1) < 1e-3
+
+def test_reed_muller_family_formula_matches_statevector_and_cultivation():
+    import sys; sys.path.insert(0, "scripts"); import numpy as np, rm_family as rm
+    rng = np.random.default_rng(7)
+    for m in (3, 4):
+        for d in (0.02, 0.1):
+            e, _ = rm.statevector_eps(m, d)
+            assert abs(rm.eps_formula(m, d)[0] / e - 1) < 1e-5 and abs(rm.eps_uniform(m, d) / e - 1) < 1e-5
+        dd = rng.normal(0.03, 0.03, (1 << m) - 1)
+        assert abs(rm.eps_formula(m, dd)[0] / rm.statevector_eps(m, dd)[0] - 1) < 1e-5
+    assert abs(rm.statevector_eps(4, 0.02)[0] / 1.224067e-9 - 1) < 1e-6         # equals the d=3 cultivation floor
+    assert [rm.n_lines(m) for m in (3, 4, 5)] == [7, 35, 155] and [len(rm.lines(m)) for m in (3, 4, 5)] == [7, 35, 155]
+    assert abs(rm.eps_twirl(4, 0.1) / 5.496341e-7 - 1) < 1e-5                    # twirl value of the cultivation analysis
+    for m in (3, 4, 5):
+        d = 0.01; N = rm.n_lines(m); assert abs(rm.eps_uniform(m, d) / (N * d ** 3 / 8) ** 2 - 1) < 0.01
+
+def test_systematic_versus_random_amplification():
+    import sys; sys.path.insert(0, "scripts"); import numpy as np, rm_family as rm
+    assert rm.amplification(4, 0.0) == 1 and rm.amplification(4, 1.0) == 35 and abs(rm.amplification(4, 0.5) - 7.5) < 1e-12
+    rng = np.random.default_rng(3); x = 0.5; mu = np.sqrt(x) * 0.01; sg = np.sqrt(1 - x) * 0.01; c = t = 0.0
+    for _ in range(3000):
+        d = mu + rng.normal(0, sg, 15); c += rm.e3(4, d) ** 2; t += sum((d[a-1] * d[b-1] * d[k-1]) ** 2 for a, b, k in rm.lines(4))
+    assert abs(c / t / 7.5 - 1) < 0.08

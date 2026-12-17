@@ -89,3 +89,13 @@ Our total exact/twirl ratios there: 1.19 (CX, uniform), 1.05 (CZ, uniform), 1.09
 | 1e-3 | 0.0294 | 0.0192 | 0.0261 | 0.0290 | 2.8 |
 
 Splitting the budget equally between the two sources gives a floor 16–20× the sum of the separate floors. Tolerances scale as p^{1/4}.
+
+## Generality: the d=3 floor is the 15-to-1 coherent output error; Reed-Muller family; gate-dependent angles
+
+`scripts/rm_family.py`. The Hamming-code function above is the output infidelity of 15-to-1 distillation with every input rotated by δ: an independent 15-qubit state-vector simulation of the protocol gives 1.224067e-9 at δ = 0.02, equal to the cultivation floor. Family [[2^m−1,1,3]], n = 2^m−1:
+
+    ε_m(δ) = [n sin(δ/2) − sin(nδ/2)]² / (n² + 1 + 2n cos(2^{m−1}δ)) = (N₃δ³/8)² + …,   N₃ = n(2^{m−1}−1)/3 = 7, 35, 155,
+
+twirl N₃δ⁶/64, so the floor ratio is the number of lines of PG(m−1,2). Verified against state vectors for m = 3, 4.
+
+Gate-dependent angles: A₀ = 2^{-m} Σ_c cos Φ(c), A₁ = 2^{-m} Σ_c sin Φ(c), Φ(c) = ½ Σ_t (−1)^{c_t} δ_t over the 2^m simplex words; ε = A₁²/(A₀²+A₁²) (checked against state vector with random δ_t). Leading order ε = e₃²/64, e₃ = Σ_lines δ_aδ_bδ_c. For δ_t = μ + ξ_t with independent zero-mean ξ_t and x = μ²/(μ²+σ²): mean exact/twirl floor ratio = 1 + 18x² + 16x³ (m = 4; Monte Carlo confirmed). Random gate-to-gate spread behaves like the twirl; only the systematic part is amplified.

@@ -78,7 +78,7 @@ Our total exact/twirl ratios there: 1.19 (CX, uniform), 1.05 (CZ, uniform), 1.09
 
 (accepted mass (226+30cos 8δ)/256). It matches the exact floors 1.224e-9, 2.976e-7, 1.876e-5 at δ = 0.02, 0.05, 0.1. Twirl: ε_tw = [1+15c⁸−c¹⁵−15c⁷] / [2(1+15c⁸)], c = cos δ = (35/64)δ⁶. The 35 is the number of weight-3 words of the Hamming code, adding coherently. `scripts/floor_macwilliams.py` evaluates the same sums from Clifford signatures only.
 
-**Not extended to d=5.** Applying the same signature-level formula to the d=5 circuit fails its own consistency check (accepted mass at δ→0 is 0.25, not 1; floor scales as δ⁶, contradicting the δ¹⁰ signature count), so the sign/normalisation property is not established there and nothing is claimed.
+**Not extended to d=5.** The d=5 circuit has 4 random (non-detector) measurement bits, hence 16 accepted records, and kernel terms reach logical classes beyond Z̄. The two-class formula gives accepted mass 0.25 at δ→0 (should be 1); a per-record variant with simple record characters gives 2.5 and a δ² floor. Both fail unitarity, so nothing is claimed at d=5. A correct treatment needs the full signed Pauli algebra (ordered products of the 53 propagated Z insertions, quadratic phase over the 2^39-element kernel) and is not done.
 
 **Calibration tolerances** (`scripts/design_rule.py`, CZ si1000, E = A p + F ≤ 0.1·c₂p², c₂ = 0.585; F = vᵀGv, v = (δ³, δθ², θ⁴), G fitted to the 16-point grid with 3e-15 residual):
 

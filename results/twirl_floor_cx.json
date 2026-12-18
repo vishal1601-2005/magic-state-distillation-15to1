@@ -1,0 +1,11 @@
+{
+ "circuit": "cx",
+ "positions": 81,
+ "candidate_quads": 2688,
+ "failing_quads": 108,
+ "twirl_coeff_q4": 32.5,
+ "theta": 0.06283185307179587,
+ "twirl_floor": 2.8543075166409957e-11,
+ "exact_floor": 2.6365e-10,
+ "ratio_exact_over_twirl_at_0.02pi": 9.236916431144337
+}

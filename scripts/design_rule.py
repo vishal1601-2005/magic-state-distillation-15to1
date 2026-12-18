@@ -1,7 +1,7 @@
 """Calibration tolerances for coherent errors in d=3 cultivation (CZ gateset, si1000 noise, post-selected logical error).
 Excess logical error from coherent errors:  E(p; delta, theta) = A(delta, theta) p + F(delta, theta),
  A = first-order law  u^T W u,  u = (delta^2, delta theta, theta^2)   (results/first_order_classes.jsonl)
- F = p=0 floor  v^T G v,  v = (delta^3, delta theta^2, theta^4)       (Gram matrix G fitted exactly to results/mixed_floor.json grid)
+ F = p=0 floor  v^T G v,  v = (delta^3, delta theta^2, theta^4)       (G00, G22 fixed from exact results; cross entries fitted to results/mixed_floor_grid.json, 0.55% max residual)
 Ideal-noise part: c2 p^2, c2 = 0.585.  Tolerance: E <= f c2 p^2.
 Additive budgeting treats the two error sources as independent: E_add = E(delta,0) + E(0,theta).
 Usage: PYTHONPATH=. python scripts/design_rule.py"""
@@ -9,22 +9,13 @@ import json, numpy as np
 from scipy.optimize import brentq
 from scripts.first_order_classes import total, predict as A_pred
 C2 = 0.585
-grid = json.load(open("results/mixed_floor.json"))["predicted_floor"]
-rows, y = [], []
-for k, f in grid.items():
-    d, t = (float(s) for s in k.split("_")); t *= np.pi
-    v = np.array([d**3, d*t**2, t**4]); rows.append([v[0]**2, 2*v[0]*v[1], 2*v[0]*v[2], v[1]**2, 2*v[1]*v[2], v[2]**2]); y.append(f)
-X = np.array(rows); sc = np.abs(X).max(axis=0)
-g = np.linalg.lstsq(X / np.array(y)[:, None], np.ones(len(y)), rcond=None)[0]
-G = np.array([[g[0], g[1], g[2]], [g[1], g[3], g[4]], [g[2], g[4], g[5]]])
+G = np.array(json.load(open("results/floor_form.json"))["G"])      # fitted by scripts/fit_floor_form.py (corners G00, G22 fixed from exact results)
 W = total()
 def A(d, t): return A_pred(d, t, W)
 def F(d, t): v = np.array([d**3, d*t**2, t**4]); return float(v @ G @ v)
 def E(p, d, t): return A(d, t) * p + F(d, t)
 def Eadd(p, d, t): return E(p, d, 0) + E(p, 0, t)
 if __name__ == "__main__":
-    res = max(abs(F(float(k.split('_')[0]), float(k.split('_')[1]) * np.pi) / v - 1) for k, v in grid.items())
-    print("max relative residual of fitted floor form on 16 grid points:", res)
     print("A(0.02,0.02pi) =", A(0.02, 0.02 * np.pi), " F(0.02,0.02pi) =", F(0.02, 0.02 * np.pi))
     out = {}
     for f in (0.1,):

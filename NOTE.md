@@ -99,3 +99,8 @@ Splitting the budget equally between the two sources gives a floor 16–20× the
 twirl N₃δ⁶/64, so the floor ratio is the number of lines of PG(m−1,2). Verified against state vectors for m = 3, 4.
 
 Gate-dependent angles: A₀ = 2^{-m} Σ_c cos Φ(c), A₁ = 2^{-m} Σ_c sin Φ(c), Φ(c) = ½ Σ_t (−1)^{c_t} δ_t over the 2^m simplex words; ε = A₁²/(A₀²+A₁²) (checked against state vector with random δ_t). Leading order ε = e₃²/64, e₃ = Σ_lines δ_aδ_bδ_c. For δ_t = μ + ξ_t with independent zero-mean ξ_t and x = μ²/(μ²+σ²): mean exact/twirl floor ratio = 1 + 18x² + 16x³ (m = 4; Monte Carlo confirmed). Random gate-to-gate spread behaves like the twirl; only the systematic part is amplified.
+
+## Review round: twirl floor, tolerances, conventions
+- Two-qubit twirl floor: 2688 candidate 4-insertion sets, 108 failing, `32.5 q^4 (1-q)^77` (`scripts/twirl_floor.py`); ratio to the exact floor 9.2 at 0.02 pi (8.6 asymptotically). Total exact/twirl ratio reaches 6 at p~6.4e-7 and saturates near 9.2 (`results/ratio_vs_p.json`).
+- Summing amplitudes over inserted-Pauli runs conflates the simulator's merged reset branches (`Sim.run` is valid for a single run only): the class-based "04" amplitude (2.55 theta^8) is wrong; exact is 1.088 theta^8. The mixed floor is the quadratic form of `results/floor_form.json` (corners fixed, cross entries fitted, 0.55%).
+- Conventions: T-gate floors and the combined floors F are conditional on acceptance; ZZ-only A, B and the first-order A are joint probabilities (acc = 0.915 at 0.02 pi).

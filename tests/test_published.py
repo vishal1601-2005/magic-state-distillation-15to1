@@ -176,7 +176,7 @@ def test_design_rule_tolerances():
     assert abs(o["delta_only"] - 0.0294) < 5e-4 and abs(o["theta_only_over_pi"] - 0.0192) < 5e-4
     assert 2.5 < o["exact_over_target_at_half_budget_pair"] < 3.1
     assert o["floor_exact_at_half_budget_pair"] / o["floor_additive_at_half_budget_pair"] > 10
-    assert abs(dr.F(0.02, 0.02 * 3.141592653589793) / 7.669e-8 - 1) < 1e-3
+    assert abs(dr.F(0.02, 0.02 * 3.141592653589793) / 8.060e-8 - 1) < 1e-3
 
 def test_reed_muller_family_formula_matches_statevector_and_cultivation():
     import sys; sys.path.insert(0, "scripts"); import numpy as np, rm_family as rm
@@ -200,3 +200,22 @@ def test_systematic_versus_random_amplification():
     for _ in range(3000):
         d = mu + rng.normal(0, sg, 15); c += rm.e3(4, d) ** 2; t += sum((d[a-1] * d[b-1] * d[k-1]) ** 2 for a, b, k in rm.lines(4))
     assert abs(c / t / 7.5 - 1) < 0.08
+
+
+def test_twirl_floor_two_qubit_is_four_insertion_term():
+    import json, numpy as np
+    for c in ("cx", "cz"):
+        r = json.load(open(f"results/twirl_floor_{c}.json"))
+        assert r["candidate_quads"] == 2688 and r["failing_quads"] == 108
+        assert abs(r["twirl_coeff_q4"] - 32.5) < 1e-6
+        assert 9.2 < r["ratio_exact_over_twirl_at_0.02pi"] < 9.3
+    q = np.sin(0.02 * np.pi / 2) ** 2
+    assert abs(32.5 * q ** 4 * (1 - q) ** 77 - 2.854e-11) < 2e-14
+
+
+def test_total_ratio_reaches_six_near_6e7():
+    import json
+    r = json.load(open("results/ratio_vs_p.json"))
+    for c in r["cases"].values():
+        assert 5.5e-7 < c["p_ratio_6"] < 7e-7 and 9.1 < c["asymptote"] < 9.3
+    assert abs(r["cases"]["CX uniform"]["ratio"]["0.0005"] - 1.19) < 0.01

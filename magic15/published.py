@@ -102,7 +102,7 @@ class Sim:
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
         self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}
         self.mpp_index = next(i for i, o in enumerate(self.ops) if o[0] == "MPP")
-        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
+        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzmask = None; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
         self.phase["T"] = OMEGA * np.exp(1j * t_err[0]); self.phase["TD"] = np.conj(OMEGA) * np.exp(1j * t_err[1])
 
     # ---- gates on a flat state of shape (2**NQ,)
@@ -155,7 +155,7 @@ class Sim:
                             if code: self._pauli(psi, code, q)
                 elif k == "CZ":
                     self._cz(psi, o[1], o[2])
-                    if self.zz: self._zz_rot(psi, o[1], o[2], self.zz)                       # coherent over-rotation exp(-i zz/2 Z_a Z_b)
+                    if self.zz and (self.zzmask is None or i in self.zzmask): self._zz_rot(psi, o[1], o[2], self.zz)   # coherent over-rotation exp(-i zz/2 Z_a Z_b)
                     if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 3, o[2])   # twirl: Z_a Z_b fault
                 elif k == "CX":
                     self._cx(psi, o[1], o[2])
@@ -205,7 +205,7 @@ class Sim:
                             phi = self._ppauli(ps, prod)
                             for sgn, bit in ((1, 0), (-1, 1)):
                                 pr = 0.5 * (ps + sgn * phi); m = float(np.vdot(pr, pr).real)
-                                if m <= 1e-13: continue
+                                if m <= self.eps: continue
                                 r2 = rc + (bit,); ok = True
                                 for d in self.det_at.get(len(r2) - 1, []):
                                     if sum(r2[j] for j in d) % 2: ok = False; break

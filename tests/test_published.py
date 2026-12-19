@@ -263,3 +263,8 @@ def test_realT_vs_sproxy_zz():
     c = json.load(open("results/check_T_vs_S.json")); assert c["max_abs_diff_direct"] < 1e-6 and c["max_abs_diff_twirl"] < 1e-20 and c["only_T_contribution"] == 0.0
     p = json.load(open("results/check_T_pairs.json"))["summary"]; assert abs(p["sum_eT"] / p["sum_eS"] - 1) < 0.02
     r = json.load(open("results/realT_zz_total.json"))["0.0005"]; assert 2.5 < r["real_T"] < 3.0
+
+
+def test_failing_sets_are_ZL():
+    import json
+    c = json.load(open("results/classify_logical_action.json")); assert set(c["counts"]) <= {"none", "Z_L"} and c["counts"]["Z_L"] == 481

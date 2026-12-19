@@ -125,3 +125,6 @@ S/ZZ 81.9 vs 6.18 (13.3); T/ZZ identical; S/ZX 5.10 vs 1.43 (3.6); T/ZX 5.83 vs 
 
 ## Review round 5
 Real-T and S-proxy Z_cZ_t agree per fault (`results/check_T_vs_S.json`) and in the sum over 150 sampled second-order pairs (`check_T_pairs.json`); `scripts/realT_zz_total.py`: real-T total ratio 2.7 at p=5e-4 (c2 p^2 background, p^3 neglected). Tolerances for Z_cZ_t on CX are 1.9x tighter than Z_cX_t.
+
+## Review round 6
+`scripts/classify_logical_action.py`: all 481 failing (fault, ZZ pair) sets of the CX circuit act as Z_L (ratio of T to S error mass exactly 1; none X_L/Y_L), which explains the identity of the real-T and S-proxy Z_cZ_t coefficients. Sec. 4.13 split into "Comparison with Hou and Ravi" and "Operator dependence".

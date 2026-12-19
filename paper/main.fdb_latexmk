@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797707277.90495 "main.aux" "main.bbl" "main" 1797707278.36808 0
+["bibtex main"] 1797708685.79821 "main.aux" "main.bbl" "main" 1797708686.26105 0
   "./refs.bib" 1797691529.455 3831 9a5a6452e02d1f714b49fa8185e00bf9 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/unsrt.bst" 1292289607 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "main.aux" 1797707278.28174 13796 1ac567733aa79de42be9242c615439c0 "pdflatex"
+  "main.aux" 1797708686.17678 13999 d35cbfb15add06d8a23b54315de3d5e3 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797707277.91964 "main.tex" "main.pdf" "main" 1797707278.36828 0
+["pdflatex"] 1797708685.81219 "main.tex" "main.pdf" "main" 1797708686.26121 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1796278798 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1796278798 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
@@ -118,7 +118,6 @@
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmr7.tfm" 1254269338 11852 5a9022f105fd1ee2797df861e79ae9a0 ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmr8.tfm" 1254269338 11864 309fd7f43e4a0ba39f6f7644d76e8edf ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmss10.tfm" 1254269338 10976 59d4d2acacc56ba9abc92645023932ec ""
-  "/usr/share/texmf/fonts/tfm/public/lm/rm-lmss12.tfm" 1254269338 11024 7a83ae8920360cd8bd5d0289069119dc ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmss8.tfm" 1254269338 10976 d5243dcaf5ba5ee7825c8438c6b7a7ea ""
   "/usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb" 1255129361 121021 1bf809ce4a594679006bd72263eba59b ""
   "/usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb" 1255129361 116908 1fca96723793882c2e0160350c192fc8 ""
@@ -154,10 +153,10 @@
   "figures/fig_T_gate.pdf" 1797704114.58531 26727 a53f5eb96e5bfdec9343e678a444d5ed ""
   "figures/fig_interference.pdf" 1797704114.97731 13380 35e0ad37ed9838d8a288db1ae005e780 ""
   "figures/fig_two_qubit.pdf" 1797704114.92131 26631 04bdf7aa4c415f391a641c9a3715c1e5 ""
-  "main.aux" 1797707278.28174 13796 1ac567733aa79de42be9242c615439c0 "pdflatex"
-  "main.bbl" 1797707277.91723 3296 bb99e2b8b6cdadd1f42d941cedb0f385 "bibtex main"
-  "main.out" 1797707278.28174 3562 33b8c322f835c619323421abbaa94682 "pdflatex"
-  "main.tex" 1797707269.70753 60399 68df0ddba2ebdd9f881a4e7728103503 ""
+  "main.aux" 1797708686.17678 13999 d35cbfb15add06d8a23b54315de3d5e3 "pdflatex"
+  "main.bbl" 1797708685.81 3296 bb99e2b8b6cdadd1f42d941cedb0f385 "bibtex main"
+  "main.out" 1797708686.17678 3648 da3cec88e01a74a389276dba169f9d23 "pdflatex"
+  "main.tex" 1797708685.22023 62172 0f65194f55b9cfaa5c766607b43e5ff3 ""
   (generated)
   "main.aux"
   "main.log"

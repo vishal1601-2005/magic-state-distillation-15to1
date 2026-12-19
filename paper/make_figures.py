@@ -29,7 +29,7 @@ cpqq = json.load(open("scripts/published_twirl_pqq.json"))["c_pqq"]; At = [np.si
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.6, 2.7))
 a.plot(th, Fl, "o", color=BLUE, ms=6, label="coherent"); a.plot(tt, Fl[2] * (tt / th[2]) ** 8, "-", color=BLUE, lw=1, alpha=.55)
 a.set_xscale("log"); a.set_yscale("log"); a.set_xlabel(r"over-rotation $\theta$ (rad)"); a.set_ylabel(r"logical error at $p=0$"); a.text(0.03, 1e-10, r"$\propto\theta^{8}$", color=INK)
-a.text(0.0305, 3.5e-12, "Pauli twirl: zero through\nthree faults", color=ORANGE, fontsize=8); a.legend(loc="lower right"); ax_style(a, [0.03, 0.05, 0.07]); a.set_title("(a) floor", loc="left", fontsize=9)
+qq = np.sin(tt / 2) ** 2; a.plot(tt, 32.5 * qq ** 4 * (1 - qq) ** 77, "-", color=ORANGE, lw=1.2, label="Pauli twirl"); a.legend(loc="lower right"); ax_style(a, [0.03, 0.05, 0.07]); a.set_title("(a) floor", loc="left", fontsize=9)
 b.plot(th, Ac, "o", color=BLUE, ms=6, label="coherent"); b.plot(th, At, "s", color=ORANGE, ms=6, label="Pauli twirl")
 b.plot(tt, 5.83 * tt ** 4, "-", color=BLUE, lw=1, alpha=.55); b.plot(tt, cpqq / 16 * tt ** 4, "-", color=ORANGE, lw=1, alpha=.55)
 b.set_xscale("log"); b.set_yscale("log"); b.set_xlabel(r"over-rotation $\theta$ (rad)"); b.set_ylabel(r"coefficient $A$ of $p$"); b.set_ylim(1.2e-6, 3e-4); b.text(0.0295, 6e-5, r"$\propto\theta^{4}$", color=INK); b.legend(loc="lower right"); ax_style(b, [0.03, 0.05, 0.07]); b.set_title("(b) first order in $p$", loc="left", fontsize=9)
@@ -38,10 +38,9 @@ fig.tight_layout(); fig.savefig("paper/figures/fig_two_qubit.pdf"); plt.close(fi
 rows = [json.loads(l) for l in open("results/interference_ZX.jsonl")]; nz = [r for r in rows if r["twirl"] > 1e-20]
 dc = {r["k"]: r["direct"] for r in json.load(open("results/perfault_direct_check_ZX.json"))["rows"]}   # direct exact runs at theta=0.004 pi (amplitude-level sums are off for 13 faults)
 ratios = np.array([dc[r["k"]] / r["twirl"] for r in nz]); wt = np.array([r["w"] * r["twirl"] for r in nz])
-fig, (a, b) = plt.subplots(1, 2, figsize=(6.6, 2.6), gridspec_kw={"width_ratios": [1, 2.4]})
-a.bar([7], [107], width=0.6, color=BLUE); a.set_xlim(5.5, 8.5); a.set_xticks([7]); a.set_xlabel("exact / twirl"); a.set_ylabel("number of contributing faults"); a.set_title("(a) T-gate error", loc="left", fontsize=9); ax_style(a)
+fig, b = plt.subplots(1, 1, figsize=(4.2, 2.6))
 bins = np.array([0, 0.5, 1.5, 2.5, 5, 8]); lab = ["0 – 0.5", "0.5 – 1.5", "1.5 – 2.5", "2.5 – 5", "5 – 8"]; cnt = [int(((ratios >= lo) & (ratios < hi + (1e-9 if hi == 8 else 0))).sum()) for lo, hi in zip(bins[:-1], bins[1:])]
-b.bar(range(5), cnt, width=0.6, color=BLUE); b.set_xticks(range(5)); b.set_xticklabels(lab); b.set_xlabel("exact / twirl"); b.set_title("(b) two-qubit error", loc="left", fontsize=9); ax_style(b)
+b.bar(range(5), cnt, width=0.6, color=BLUE); b.set_xticks(range(5)); b.set_xticklabels(lab); b.set_xlabel("exact / twirl"); ax_style(b); b.set_ylabel("number of faults")
 for i, v in enumerate(cnt): b.text(i, v + 2, str(v), ha="center", fontsize=8)
 fig.tight_layout(); fig.savefig("paper/figures/fig_interference.pdf"); plt.close(fig)
 print("ok", cnt, len(nz))

@@ -1,0 +1,93 @@
+\begin{thebibliography}{10}
+
+\bibitem{gidney2024cultivation}
+C.~Gidney, N.~Shutty, and C.~Jones.
+\newblock {Magic state cultivation: growing T states as cheap as CNOT gates},
+  2024.
+
+\bibitem{gidney2021stim}
+C.~Gidney.
+\newblock {Stim: a fast stabilizer circuit simulator}.
+\newblock {\em Quantum}, 5:497, 2021.
+
+\bibitem{chan2026distance}
+T.~Chan, A.~Strikis, Z.~Sun, and Z.~Cai.
+\newblock {Diagnosing and restoring the degraded fault distance of magic state
+  cultivation}, 2026.
+
+\bibitem{hines2026beyond}
+J.~Hines, C.~Ostrove, K.~Rudinger, S.~Seritan, K.~Young, R.~Blume-Kohout, and
+  T.~Proctor.
+\newblock {Simulating quantum error correction beyond Pauli stochastic errors},
+  2026.
+
+\bibitem{hou2026quasistim}
+Y.~Hou and G.~S. Ravi.
+\newblock {QuasiStim: scalable accurate non-Pauli noise simulation for
+  fault-tolerant quantum circuits}, 2026.
+
+\bibitem{wan2026exact}
+K.~H. Wan and A.~Zapirain.
+\newblock {Exact logical error rates for magic state cultivation}, 2026.
+
+\bibitem{chase2026clifft}
+B.~Chase and F.~Labib.
+\newblock {Clifft: fast exact simulation of near-Clifford quantum circuits},
+  2026.
+
+\bibitem{li2025soft}
+R.~Li, K.~Zheng, Y.~Zhang, H.~Lou, S.~Ying, K.~Liu, and X.~Sun.
+\newblock {SOFT: a high-performance simulator for universal fault-tolerant
+  quantum circuits}, 2025.
+
+\bibitem{litinski2019}
+D.~Litinski.
+\newblock {Magic state distillation: not as costly as you think}.
+\newblock {\em Quantum}, 3:205, 2019.
+
+\bibitem{sales2024}
+P.~{Sales Rodriguez} et~al.
+\newblock {Experimental demonstration of logical magic state distillation},
+  2024.
+
+\bibitem{surti2025}
+S.~Surti, L.~Daguerre, and I.~H. Kim.
+\newblock {Efficient simulation of logical magic state preparation protocols},
+  2025.
+
+\bibitem{bravyi2005}
+S.~Bravyi and A.~Kitaev.
+\newblock {Universal quantum computation with ideal Clifford gates and noisy
+  ancillas}.
+\newblock {\em Phys.\ Rev.\ A}, 71:022316, 2005.
+
+\bibitem{rall2017}
+P.~Rall.
+\newblock {Signed quantum weight enumerators characterize qubit magic state
+  distillation}, 2017.
+
+\bibitem{hu2021}
+Y.~Hu, Y.~Liang, and R.~Calderbank.
+\newblock {Designing the quantum channels induced by diagonal gates}, 2021.
+
+\bibitem{wan2026few}
+K.~H. Wan, Z.~Zhong, and A.~Zapirain.
+\newblock {Simulating magic state cultivation with few Clifford terms}.
+\newblock {\em Quantum}, 10:2134, 2026.
+
+\bibitem{miller2025markovian}
+A.~Miller, C.~Ostrove, J.~Hines, R.~Blume-Kohout, K.~Young, and T.~Proctor.
+\newblock {Efficient simulation of Clifford circuits with small Markovian
+  errors}, 2025.
+
+\bibitem{begusic2023}
+T.~Begu\v{s}i\'c, K.~Hejazi, and G.~K.-L. Chan.
+\newblock {Simulating quantum circuit expectation values by Clifford
+  perturbation theory}, 2023.
+
+\bibitem{takada2026}
+Y.~Takada, S.~D. Bartlett, and D.~J. Williamson.
+\newblock {Exact efficient simulation of noisy logical magic states using
+  Clifford stabilizers}, 2026.
+
+\end{thebibliography}

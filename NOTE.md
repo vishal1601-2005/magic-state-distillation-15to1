@@ -111,3 +111,9 @@ Gate-dependent angles: A₀ = 2^{-m} Σ_c cos Φ(c), A₁ = 2^{-m} Σ_c sin Φ(c
 - Stim check of the coherent two-qubit path at theta = pi/2 (SQRT_ZZ): `stim_clifford_check.py`. Stim fuses adjacent CX instructions; append the rotation per CX pair.
 - Per-fault amplitude-sum coefficients checked against direct runs (`validate_perfault_direct.py`): T gates agree to 0.1%; 13 of 134 two-qubit coefficients are off (sum agrees to 0.3%); Fig. inter now uses the direct runs.
 - Litinski (1905.06903): 1.22e-9 at phi = arcsin(1/100) equals the closed form at delta = 2 phi (1.2242e-9).
+
+## Review round 3
+- S-proxy first-order term starts at theta^4 (no failing fault+one ZZ set); corrected in the paper. A = 68 theta^4 exact vs 5.8 theta^4 twirl; floor ~ q^3 for the twirl.
+- Stim checks at theta=pi/2 extended to fault cross terms (`results/stim_clifford_faults.json`, `stim_clifford_interference.json`). Faults with the largest enhancement have zero acceptance at pi/2, so the enhancement itself is not tested at that angle.
+- Fig. 3 per-fault ratios now come from direct runs. W entries and 5.83 theta^4 are validated in aggregate only.
+- Bibliography moved to `paper/refs.bib` (unsrt, first-citation order). Use apsrev4-2 for REVTeX.

@@ -104,3 +104,10 @@ Gate-dependent angles: A₀ = 2^{-m} Σ_c cos Φ(c), A₁ = 2^{-m} Σ_c sin Φ(c
 - Two-qubit twirl floor: 2688 candidate 4-insertion sets, 108 failing, `32.5 q^4 (1-q)^77` (`scripts/twirl_floor.py`); ratio to the exact floor 9.2 at 0.02 pi (8.6 asymptotically). Total exact/twirl ratio reaches 6 at p~6.4e-7 and saturates near 9.2 (`results/ratio_vs_p.json`).
 - Summing amplitudes over inserted-Pauli runs conflates the simulator's merged reset branches (`Sim.run` is valid for a single run only): the class-based "04" amplitude (2.55 theta^8) is wrong; exact is 1.088 theta^8. The mixed floor is the quadratic form of `results/floor_form.json` (corners fixed, cross entries fitted, 0.55%).
 - Conventions: T-gate floors and the combined floors F are conditional on acceptance; ZZ-only A, B and the first-order A are joint probabilities (acc = 0.915 at 0.02 pi).
+
+## Review round 2
+- S-proxy configuration of Hou and Ravi (ZZ after each CX, p=5e-4, theta=0.02 pi): exact/twirl per kept shot 4.1 (7.1 at 2e-4, 8.7 at 1e-4). Scripts: `s_proxy_runs.py` (single faults, direct), `s_proxy_pairs.py` (5104 fault pairs), `twirl_exact_wht.py` (exact twirl, all orders), `hou_ravi_ratio.py`. Results in `results/`.
+- The S proxy has no failing fault pair (c2 = 0, `sproxy_fault_distance.py`), so c2 = 32/75 of the real-T circuit tests the T placement; its first-order coherent term starts at theta^2.
+- Stim check of the coherent two-qubit path at theta = pi/2 (SQRT_ZZ): `stim_clifford_check.py`. Stim fuses adjacent CX instructions; append the rotation per CX pair.
+- Per-fault amplitude-sum coefficients checked against direct runs (`validate_perfault_direct.py`): T gates agree to 0.1%; 13 of 134 two-qubit coefficients are off (sum agrees to 0.3%); Fig. inter now uses the direct runs.
+- Litinski (1905.06903): 1.22e-9 at phi = arcsin(1/100) equals the closed form at delta = 2 phi (1.2242e-9).

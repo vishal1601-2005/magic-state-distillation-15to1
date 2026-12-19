@@ -102,7 +102,7 @@ class Sim:
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
         self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}
         self.mpp_index = next(i for i, o in enumerate(self.ops) if o[0] == "MPP")
-        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzmask = None; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
+        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzmask = None; self.zzkind = "ZX"; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
         self.phase["T"] = OMEGA * np.exp(1j * t_err[0]); self.phase["TD"] = np.conj(OMEGA) * np.exp(1j * t_err[1])
 
     # ---- gates on a flat state of shape (2**NQ,)
@@ -159,8 +159,10 @@ class Sim:
                     if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 3, o[2])   # twirl: Z_a Z_b fault
                 elif k == "CX":
                     self._cx(psi, o[1], o[2])
-                    if self.zz: self._zx_rot(psi, o[1], o[2], self.zz)   # coherent over-rotation exp(-i zz/2 Z_c X_t) of the CZ-native gate
-                    if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 1, o[2])   # twirl of that rotation: Z_c X_t fault
+                    if self.zz and (self.zzmask is None or i in self.zzmask):
+                        if self.zzkind == "ZZ": self._zz_rot(psi, o[1], o[2], self.zz)   # exp(-i zz/2 Z_c Z_t) after the CX = R_Z(zz) on the target before it
+                        else: self._zx_rot(psi, o[1], o[2], self.zz)   # coherent over-rotation exp(-i zz/2 Z_c X_t) of the CZ-native gate
+                    if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 3 if self.zzkind == "ZZ" else 1, o[2])   # twirl of that rotation: Z_c Z_t or Z_c X_t fault
                 elif k == "H": self._h(psi, o[1])
                 elif k in ("T", "TD", "S", "S_DAG"):
                     self._v(psi, o[1])[:, 1, :] *= self.phase[k]
@@ -252,7 +254,7 @@ class Sim:
         v = t[tuple(idx)].reshape(-1); return v / np.linalg.norm(v)
 
 
-def stim_skeleton(sim, faults, zins=None, xins=()):
+def stim_skeleton(sim, faults, zins=None, xins=(), zzkind="ZX"):
     """Clifford (S-proxy) Stim circuit equivalent to sim.ops with the given faults inserted deterministically; for validation and signatures.
     Returns a circuit with the detectors of the original and one observable (the original logical-Y readout)."""
     c = stim.Circuit(); nrec = 0; det_done = set()
@@ -268,7 +270,7 @@ def stim_skeleton(sim, faults, zins=None, xins=()):
             if i in xins: c.append("CORRELATED_ERROR", [stim.target_z(o[1]), stim.target_z(o[2])], 1.0)
         elif k == "CX":
             c.append("CX", [o[1], o[2]])
-            if i in xins: c.append("CORRELATED_ERROR", [stim.target_z(o[1]), stim.target_x(o[2])], 1.0)     # twirl fault Z_c X_t after this CX
+            if i in xins: c.append("CORRELATED_ERROR", [stim.target_z(o[1]), (stim.target_z if zzkind == "ZZ" else stim.target_x)(o[2])], 1.0)     # twirl fault Z_c X_t (or Z_c Z_t) after this CX
         elif k in ("S", "S_DAG", "T", "TD"):
             c.append("S" if k in ("S", "T") else "S_DAG", [o[1]])
             if i in zins: c.append("CORRELATED_ERROR", [stim.target_z(o[1])], 1.0)         # Z string term of T = S (aI + bZ)

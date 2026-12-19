@@ -36,7 +36,8 @@ b.set_xscale("log"); b.set_yscale("log"); b.set_xlabel(r"over-rotation $\theta$ 
 fig.tight_layout(); fig.savefig("paper/figures/fig_two_qubit.pdf"); plt.close(fig)
 
 rows = [json.loads(l) for l in open("results/interference_ZX.jsonl")]; nz = [r for r in rows if r["twirl"] > 1e-20]
-ratios = np.array([r["coh"] / r["twirl"] for r in nz]); wt = np.array([r["w"] * r["twirl"] for r in nz])
+dc = {r["k"]: r["direct"] for r in json.load(open("results/perfault_direct_check_ZX.json"))["rows"]}   # direct exact runs at theta=0.004 pi (amplitude-level sums are off for 13 faults)
+ratios = np.array([dc[r["k"]] / r["twirl"] for r in nz]); wt = np.array([r["w"] * r["twirl"] for r in nz])
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.6, 2.6), gridspec_kw={"width_ratios": [1, 2.4]})
 a.bar([7], [107], width=0.6, color=BLUE); a.set_xlim(5.5, 8.5); a.set_xticks([7]); a.set_xlabel("exact / twirl"); a.set_ylabel("number of contributing faults"); a.set_title("(a) T-gate error", loc="left", fontsize=9); ax_style(a)
 bins = np.array([0, 0.5, 1.5, 2.5, 5, 8]); lab = ["0 – 0.5", "0.5 – 1.5", "1.5 – 2.5", "2.5 – 5", "5 – 8"]; cnt = [int(((ratios >= lo) & (ratios < hi + (1e-9 if hi == 8 else 0))).sum()) for lo, hi in zip(bins[:-1], bins[1:])]

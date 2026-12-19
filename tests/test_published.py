@@ -219,3 +219,33 @@ def test_total_ratio_reaches_six_near_6e7():
     for c in r["cases"].values():
         assert 5.5e-7 < c["p_ratio_6"] < 7e-7 and 9.1 < c["asymptote"] < 9.3
     assert abs(r["cases"]["CX uniform"]["ratio"]["0.0005"] - 1.19) < 0.01
+
+
+def test_coherent_zz_path_matches_stim_sqrt_zz():
+    """theta = pi/2: exp(-i theta/2 ZZ) = SQRT_ZZ, so Stim samples the coherent circuit exactly (S proxy)."""
+    import numpy as np
+    from scripts import stim_clifford_check as sc
+    for k, tol in ((8, 0.02), (30, 0.01)):
+        mask = set(sc.cx[:k]); sc.S.zzmask = mask
+        sa, se = sc.S.run({}); ta, te = sc.stim_stats(sc.build(mask), 100000)
+        assert abs(sa - ta) < tol * 0.5 + 3 * np.sqrt(sa / 100000) and abs(se - te) < 1e-3
+
+
+def test_sproxy_has_no_failing_single_or_pair_fault():
+    import json
+    r = json.load(open("results/sproxy_fault_distance.json"))
+    assert r["undetected_flip_single"] == 0 and r["undetected_flip_pairs"] == 0 and r["n_faults"] == 2444
+
+
+def test_hou_ravi_sproxy_ratio():
+    import json
+    r = json.load(open("results/hou_ravi_ratio.json"))["rows"]
+    assert 3.8 < r["0.0005"]["ratio_kept"] < 4.4 and 6.5 < r["0.0002"]["ratio_kept"] < 7.6
+    assert r["0.0005"]["ratio_kept"] > r["0.001"]["ratio_kept"] > r["0.002"]["ratio_kept"]
+
+
+def test_perfault_direct_checks():
+    import json
+    t = json.load(open("results/perfault_direct_check_T.json"))["summary"]; z = json.load(open("results/perfault_direct_check_ZX.json"))["summary"]
+    assert t["n_coh_nonzero"] == 107 and t["max_abs_rel"] < 2e-3
+    assert abs(z["sum_direct"] / z["sum_coh"] - 1) < 0.01 and abs(z["sum_direct"] / z["sum_twirl"] - 2.42) < 0.02

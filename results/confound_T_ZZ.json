@@ -1,0 +1,11 @@
+{
+ "circuit": "T",
+ "op": "ZZ",
+ "theta_over_pi": 0.005,
+ "n_faults": 1155,
+ "n_single_insertion_faults": 1155,
+ "A_exact_over_th4": 81.88804919489492,
+ "A_twirl_over_th4": 6.179166666666667,
+ "ratio": 13.25228038218124,
+ "floor_exact_over_th8": 62.646996445994446
+}

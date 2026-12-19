@@ -4,6 +4,7 @@
 C.~Gidney, N.~Shutty, and C.~Jones.
 \newblock {Magic state cultivation: growing T states as cheap as CNOT gates},
   2024.
+\newblock arXiv:2409.17595.
 
 \bibitem{gidney2021stim}
 C.~Gidney.
@@ -14,31 +15,37 @@ C.~Gidney.
 T.~Chan, A.~Strikis, Z.~Sun, and Z.~Cai.
 \newblock {Diagnosing and restoring the degraded fault distance of magic state
   cultivation}, 2026.
+\newblock arXiv:2609.17706.
 
 \bibitem{hines2026beyond}
 J.~Hines, C.~Ostrove, K.~Rudinger, S.~Seritan, K.~Young, R.~Blume-Kohout, and
   T.~Proctor.
 \newblock {Simulating quantum error correction beyond Pauli stochastic errors},
   2026.
+\newblock arXiv:2603.18457.
 
 \bibitem{hou2026quasistim}
 Y.~Hou and G.~S. Ravi.
 \newblock {QuasiStim: scalable accurate non-Pauli noise simulation for
   fault-tolerant quantum circuits}, 2026.
+\newblock arXiv:2610.15975.
 
 \bibitem{wan2026exact}
 K.~H. Wan and A.~Zapirain.
 \newblock {Exact logical error rates for magic state cultivation}, 2026.
+\newblock arXiv:2609.18922.
 
 \bibitem{chase2026clifft}
 B.~Chase and F.~Labib.
 \newblock {Clifft: fast exact simulation of near-Clifford quantum circuits},
   2026.
+\newblock arXiv:2604.27058.
 
 \bibitem{li2025soft}
 R.~Li, K.~Zheng, Y.~Zhang, H.~Lou, S.~Ying, K.~Liu, and X.~Sun.
 \newblock {SOFT: a high-performance simulator for universal fault-tolerant
   quantum circuits}, 2025.
+\newblock arXiv:2512.23037.
 
 \bibitem{litinski2019}
 D.~Litinski.
@@ -49,11 +56,13 @@ D.~Litinski.
 P.~{Sales Rodriguez} et~al.
 \newblock {Experimental demonstration of logical magic state distillation},
   2024.
+\newblock arXiv:2412.15165.
 
 \bibitem{surti2025}
 S.~Surti, L.~Daguerre, and I.~H. Kim.
 \newblock {Efficient simulation of logical magic state preparation protocols},
   2025.
+\newblock arXiv:2512.23799.
 
 \bibitem{bravyi2005}
 S.~Bravyi and A.~Kitaev.
@@ -65,10 +74,12 @@ S.~Bravyi and A.~Kitaev.
 P.~Rall.
 \newblock {Signed quantum weight enumerators characterize qubit magic state
   distillation}, 2017.
+\newblock arXiv:1702.06990.
 
 \bibitem{hu2021}
 Y.~Hu, Y.~Liang, and R.~Calderbank.
 \newblock {Designing the quantum channels induced by diagonal gates}, 2021.
+\newblock arXiv:2109.13481.
 
 \bibitem{wan2026few}
 K.~H. Wan, Z.~Zhong, and A.~Zapirain.
@@ -79,15 +90,18 @@ K.~H. Wan, Z.~Zhong, and A.~Zapirain.
 A.~Miller, C.~Ostrove, J.~Hines, R.~Blume-Kohout, K.~Young, and T.~Proctor.
 \newblock {Efficient simulation of Clifford circuits with small Markovian
   errors}, 2025.
+\newblock arXiv:2504.15128.
 
 \bibitem{begusic2023}
 T.~Begu\v{s}i\'c, K.~Hejazi, and G.~K.-L. Chan.
 \newblock {Simulating quantum circuit expectation values by Clifford
   perturbation theory}, 2023.
+\newblock arXiv:2306.04797.
 
 \bibitem{takada2026}
 Y.~Takada, S.~D. Bartlett, and D.~J. Williamson.
 \newblock {Exact efficient simulation of noisy logical magic states using
   Clifford stabilizers}, 2026.
+\newblock arXiv:2609.16929.
 
 \end{thebibliography}

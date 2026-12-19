@@ -117,3 +117,8 @@ Gate-dependent angles: A₀ = 2^{-m} Σ_c cos Φ(c), A₁ = 2^{-m} Σ_c sin Φ(c
 - Stim checks at theta=pi/2 extended to fault cross terms (`results/stim_clifford_faults.json`, `stim_clifford_interference.json`). Faults with the largest enhancement have zero acceptance at pi/2, so the enhancement itself is not tested at that angle.
 - Fig. 3 per-fault ratios now come from direct runs. W entries and 5.83 theta^4 are validated in aggregate only.
 - Bibliography moved to `paper/refs.bib` (unsrt, first-citation order). Use apsrev4-2 for REVTeX.
+
+## Review round 4: operator versus T gates
+`scripts/operator_confound.py {S|T} {ZX|ZZ}`: first-order coefficient A (direct runs at 0.005 pi) and twirl (insertion pairs), CX circuit.
+S/ZZ 81.9 vs 6.18 (13.3); T/ZZ identical; S/ZX 5.10 vs 1.43 (3.6); T/ZX 5.83 vs 2.41 (2.4). The enhancement is set by the operator.
+`signature()` now honours `sim.zzkind`. Figures use Type 3 PDF fonts (Type 42 theta rendered as mu in some viewers).

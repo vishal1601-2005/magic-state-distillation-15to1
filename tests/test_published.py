@@ -249,3 +249,10 @@ def test_perfault_direct_checks():
     t = json.load(open("results/perfault_direct_check_T.json"))["summary"]; z = json.load(open("results/perfault_direct_check_ZX.json"))["summary"]
     assert t["n_coh_nonzero"] == 107 and t["max_abs_rel"] < 2e-3
     assert abs(z["sum_direct"] / z["sum_coh"] - 1) < 0.01 and abs(z["sum_direct"] / z["sum_twirl"] - 2.42) < 0.02
+
+
+def test_operator_confound_results():
+    import json
+    r = {k: json.load(open(f"results/confound_{k}.json")) for k in ("S_ZZ", "T_ZZ", "S_ZX")}
+    assert abs(r["S_ZZ"]["A_exact_over_th4"] - r["T_ZZ"]["A_exact_over_th4"]) < 1e-3 * r["S_ZZ"]["A_exact_over_th4"]
+    assert abs(r["S_ZZ"]["ratio"] - 13.25) < 0.1 and abs(r["S_ZX"]["ratio"] - 3.57) < 0.05

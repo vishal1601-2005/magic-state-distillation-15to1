@@ -302,7 +302,7 @@ def stim_outcome(sim, faults):
 
 def signature(sim, faults, zins=None, xins=()):
     """Detector pattern (as an int bit mask) of the S-proxy skeleton with these faults / Z insertions."""
-    det, _ = stim_skeleton(sim, faults, zins, xins).compile_detector_sampler().sample(1, separate_observables=True)
+    det, _ = stim_skeleton(sim, faults, zins, xins, getattr(sim, "zzkind", "ZX")).compile_detector_sampler().sample(1, separate_observables=True)
     return int(sum(1 << k for k, b in enumerate(det[0]) if b))
 
 

@@ -4,7 +4,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 BLUE, ORANGE, GRAY, INK = "#257de0", "#f47230", "#9a9a9a", "#191919"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#666666", "axes.linewidth": 0.8, "axes.spines.top": False, "axes.spines.right": False, "xtick.color": INK, "ytick.color": INK,
-                     "axes.labelcolor": INK, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "legend.frameon": False, "font.family": "serif", "mathtext.fontset": "cm", "pdf.fonttype": 42})
+                     "axes.labelcolor": INK, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "legend.frameon": False, "font.family": "serif", "mathtext.fontset": "cm", "pdf.fonttype": 3})
 from matplotlib.ticker import NullFormatter, FixedLocator, FixedFormatter
 def ax_style(ax, ticks=None):
     ax.grid(True, which="major"); ax.set_axisbelow(True); ax.xaxis.set_minor_formatter(NullFormatter())

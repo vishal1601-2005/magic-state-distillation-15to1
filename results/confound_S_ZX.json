@@ -1,0 +1,11 @@
+{
+ "circuit": "S",
+ "op": "ZX",
+ "theta_over_pi": 0.005,
+ "n_faults": 1619,
+ "n_single_insertion_faults": 420,
+ "A_exact_over_th4": 5.096690477561911,
+ "A_twirl_over_th4": 1.429166666666667,
+ "ratio": 3.566197418702211,
+ "floor_exact_over_th8": 1.5998072052465628
+}

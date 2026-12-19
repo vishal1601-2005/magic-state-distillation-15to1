@@ -1,0 +1,14 @@
+{
+ "n_common": 1137,
+ "max_abs_diff_direct": 9.206182933717487e-09,
+ "max_abs_diff_twirl": 5.700752635386218e-32,
+ "n_only_T": 18,
+ "n_only_S": 0,
+ "only_T_contribution": 0.0,
+ "only_S_contribution": 0,
+ "n_contributing": 1111,
+ "n_faults_with_T_span_extra_pairs": 1155,
+ "n_contributing_with_extra_pairs": 1111,
+ "n_T_gates": 15,
+ "dim_Z_signature_span": 4
+}

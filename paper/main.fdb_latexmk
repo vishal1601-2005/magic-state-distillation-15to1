@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797704103.50274 "main.aux" "main.bbl" "main" 1797704115.73163 0
+["bibtex main"] 1797707277.90495 "main.aux" "main.bbl" "main" 1797707278.36808 0
   "./refs.bib" 1797691529.455 3831 9a5a6452e02d1f714b49fa8185e00bf9 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/unsrt.bst" 1292289607 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "main.aux" 1797704115.63731 13110 6a4b462b035de54fac7ebed3274ec554 "pdflatex"
+  "main.aux" 1797707278.28174 13796 1ac567733aa79de42be9242c615439c0 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797704115.25172 "main.tex" "main.pdf" "main" 1797704115.73188 0
+["pdflatex"] 1797707277.91964 "main.tex" "main.pdf" "main" 1797707278.36828 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1796278798 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1796278798 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
@@ -154,10 +154,10 @@
   "figures/fig_T_gate.pdf" 1797704114.58531 26727 a53f5eb96e5bfdec9343e678a444d5ed ""
   "figures/fig_interference.pdf" 1797704114.97731 13380 35e0ad37ed9838d8a288db1ae005e780 ""
   "figures/fig_two_qubit.pdf" 1797704114.92131 26631 04bdf7aa4c415f391a641c9a3715c1e5 ""
-  "main.aux" 1797704115.63731 13110 6a4b462b035de54fac7ebed3274ec554 "pdflatex"
-  "main.bbl" 1797704103.51518 3296 bb99e2b8b6cdadd1f42d941cedb0f385 "bibtex main"
-  "main.out" 1797704115.63731 3562 33b8c322f835c619323421abbaa94682 "pdflatex"
-  "main.tex" 1797704109.46891 57197 cd1702e4f52b738bfbb27942924b21a5 ""
+  "main.aux" 1797707278.28174 13796 1ac567733aa79de42be9242c615439c0 "pdflatex"
+  "main.bbl" 1797707277.91723 3296 bb99e2b8b6cdadd1f42d941cedb0f385 "bibtex main"
+  "main.out" 1797707278.28174 3562 33b8c322f835c619323421abbaa94682 "pdflatex"
+  "main.tex" 1797707269.70753 60399 68df0ddba2ebdd9f881a4e7728103503 ""
   (generated)
   "main.aux"
   "main.log"

@@ -122,3 +122,6 @@ Gate-dependent angles: A₀ = 2^{-m} Σ_c cos Φ(c), A₁ = 2^{-m} Σ_c sin Φ(c
 `scripts/operator_confound.py {S|T} {ZX|ZZ}`: first-order coefficient A (direct runs at 0.005 pi) and twirl (insertion pairs), CX circuit.
 S/ZZ 81.9 vs 6.18 (13.3); T/ZZ identical; S/ZX 5.10 vs 1.43 (3.6); T/ZX 5.83 vs 2.41 (2.4). The enhancement is set by the operator.
 `signature()` now honours `sim.zzkind`. Figures use Type 3 PDF fonts (Type 42 theta rendered as mu in some viewers).
+
+## Review round 5
+Real-T and S-proxy Z_cZ_t agree per fault (`results/check_T_vs_S.json`) and in the sum over 150 sampled second-order pairs (`check_T_pairs.json`); `scripts/realT_zz_total.py`: real-T total ratio 2.7 at p=5e-4 (c2 p^2 background, p^3 neglected). Tolerances for Z_cZ_t on CX are 1.9x tighter than Z_cX_t.

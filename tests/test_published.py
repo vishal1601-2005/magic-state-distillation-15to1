@@ -256,3 +256,10 @@ def test_operator_confound_results():
     r = {k: json.load(open(f"results/confound_{k}.json")) for k in ("S_ZZ", "T_ZZ", "S_ZX")}
     assert abs(r["S_ZZ"]["A_exact_over_th4"] - r["T_ZZ"]["A_exact_over_th4"]) < 1e-3 * r["S_ZZ"]["A_exact_over_th4"]
     assert abs(r["S_ZZ"]["ratio"] - 13.25) < 0.1 and abs(r["S_ZX"]["ratio"] - 3.57) < 0.05
+
+
+def test_realT_vs_sproxy_zz():
+    import json
+    c = json.load(open("results/check_T_vs_S.json")); assert c["max_abs_diff_direct"] < 1e-6 and c["max_abs_diff_twirl"] < 1e-20 and c["only_T_contribution"] == 0.0
+    p = json.load(open("results/check_T_pairs.json"))["summary"]; assert abs(p["sum_eT"] / p["sum_eS"] - 1) < 0.02
+    r = json.load(open("results/realT_zz_total.json"))["0.0005"]; assert 2.5 < r["real_T"] < 3.0

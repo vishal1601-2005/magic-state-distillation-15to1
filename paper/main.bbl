@@ -47,6 +47,12 @@ R.~Li, K.~Zheng, Y.~Zhang, H.~Lou, S.~Ying, K.~Liu, and X.~Sun.
   quantum circuits}, 2025.
 \newblock arXiv:2512.23037.
 
+\bibitem{tuloup2026pfsr}
+Thomas Tuloup and Thomas Ayral.
+\newblock Computing logical error thresholds with the {Pauli} frame sparse
+  representation, 2026.
+\newblock arXiv:2603.14670.
+
 \bibitem{wang2026magna}
 Y.~Wang and Y.~Gu.
 \newblock {Magna: simulating magic state factories as cheaply as Clifford
@@ -82,6 +88,13 @@ L.~{Balada Gaggioli} and J.~Mare{\v c}ek.
 J.~E. Moussa.
 \newblock {Recursive magic state distillation on the surface code}, 2026.
 \newblock arXiv:2603.05409.
+
+\bibitem{rajmohan2026}
+Rohan~N. Rajmohan, Antoine Brillant, Peter Groszkowski, Alireza Seif, Jens
+  Koch, and Aashish Clerk.
+\newblock Correlated coherent errors in stabilizer codes: a general cumulant
+  framework and interference-based error suppression, 2026.
+\newblock arXiv:2607.22503.
 
 \bibitem{chamberland2020}
 C.~Chamberland and K.~Noh.

@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: unsrt.bst
 Database file #1: refs.bib
-You've used 26 entries,
+You've used 28 entries,
             1791 wiz_defined-function locations,
-            570 strings with 6969 characters,
-and the built_in function-call counts, 4412 in all, are:
-= -- 326
-> -- 267
+            578 strings with 7370 characters,
+and the built_in function-call counts, 4754 in all, are:
+= -- 348
+> -- 295
 < -- 0
-+ -- 99
-- -- 73
-* -- 198
-:= -- 725
-add.period$ -- 78
-call.type$ -- 26
-change.case$ -- 26
++ -- 109
+- -- 81
+* -- 213
+:= -- 781
+add.period$ -- 84
+call.type$ -- 28
+change.case$ -- 28
 chr.to.int$ -- 0
-cite$ -- 26
-duplicate$ -- 158
-empty$ -- 485
-format.name$ -- 73
-if$ -- 986
+cite$ -- 28
+duplicate$ -- 168
+empty$ -- 521
+format.name$ -- 81
+if$ -- 1062
 int.to.chr$ -- 0
-int.to.str$ -- 26
+int.to.str$ -- 28
 missing$ -- 7
-newline$ -- 133
-num.names$ -- 26
-pop$ -- 140
+newline$ -- 143
+num.names$ -- 28
+pop$ -- 154
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 87
+skip$ -- 94
 stack$ -- 0
 substring$ -- 90
-swap$ -- 26
+swap$ -- 28
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 33
-width$ -- 28
-write$ -- 269
+while$ -- 35
+width$ -- 30
+write$ -- 289

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  20 DEC 2026 15:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  21 DEC 2026 01:16
 entering extended mode
 **main.tex
 (./main.tex
@@ -592,34 +592,33 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 77.
 
-<figures/fig_T_gate.pdf, id=192, 476.98201pt x 195.129pt>
+<figures/fig_T_gate.pdf, id=196, 476.98201pt x 195.129pt>
 File: figures/fig_T_gate.pdf Graphic file (type pdf)
 <use figures/fig_T_gate.pdf>
 Package pdftex.def Info: figures/fig_T_gate.pdf  used on input line 80.
 (pdftex.def)             Requested size: 452.9679pt x 185.30896pt.
 [5{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc} <./figures/fig_T_gate.pdf
 >] [6] [7]
-<figures/fig_two_qubit.pdf, id=303, 476.98201pt x 195.129pt>
+<figures/fig_two_qubit.pdf, id=306, 476.98201pt x 195.129pt>
 File: figures/fig_two_qubit.pdf Graphic file (type pdf)
 <use figures/fig_two_qubit.pdf>
 Package pdftex.def Info: figures/fig_two_qubit.pdf  used on input line 159.
 (pdftex.def)             Requested size: 452.9679pt x 185.30896pt.
  [8 <./figures/fig_two_qubit.pdf>]
-<figures/fig_interference.pdf, id=385, 303.534pt x 187.902pt>
+<figures/fig_interference.pdf, id=389, 303.534pt x 187.902pt>
 File: figures/fig_interference.pdf Graphic file (type pdf)
 <use figures/fig_interference.pdf>
 Package pdftex.def Info: figures/fig_interference.pdf  used on input line 183.
 (pdftex.def)             Requested size: 452.9679pt x 280.41013pt.
+ [9 <./figures/fig_interference.pdf>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 192.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 192.
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 192.
-
-[9 <./figures/fig_interference.pdf>]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 204.
@@ -638,11 +637,11 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [11]
+ [11] [12]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[12] [13] [14] [15] (./main.bbl [16]) [17] (./main.aux)
+[13] [14] [15] (./main.bbl [16] [17]) [18] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -651,10 +650,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: DA3CEC88E01A74A389276DBA169F9D23;3648.
  ) 
 Here is how much of TeX's memory you used:
- 14319 strings out of 476106
- 226772 string characters out of 5793933
- 1943975 words of memory out of 5000000
- 35762 multiletter control sequences out of 15000+600000
+ 14324 strings out of 476106
+ 226845 string characters out of 5793933
+ 1944975 words of memory out of 5000000
+ 35764 multiletter control sequences out of 15000+600000
  644932 words of font info for 225 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  75i,12n,79p,2304b,579s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -673,10 +672,10 @@ exmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lm
 sy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texlive/
 texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (17 pages, 485657 bytes).
+Output written on main.pdf (18 pages, 487461 bytes).
 PDF statistics:
- 638 PDF objects out of 1000 (max. 8388607)
- 435 compressed objects within 5 object streams
- 97 named destinations out of 1000 (max. 500000)
+ 649 PDF objects out of 1000 (max. 8388607)
+ 445 compressed objects within 5 object streams
+ 100 named destinations out of 1000 (max. 500000)
  46248 words of extra memory for PDF output out of 51595 (max. 10000000)
 

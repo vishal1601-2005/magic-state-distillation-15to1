@@ -47,6 +47,34 @@ R.~Li, K.~Zheng, Y.~Zhang, H.~Lou, S.~Ying, K.~Liu, and X.~Sun.
   quantum circuits}, 2025.
 \newblock arXiv:2512.23037.
 
+\bibitem{greenbaum2017}
+D.~Greenbaum and Z.~Dutton.
+\newblock {Modeling coherent errors in quantum error correction}.
+\newblock 2017.
+\newblock arXiv:1612.03908.
+
+\bibitem{bravyi2018coherent}
+S.~Bravyi, M.~Englbrecht, R.~K{\"o}nig, and N.~Peard.
+\newblock {Correcting coherent errors with surface codes}.
+\newblock {\em npj Quantum Information}, 4:55, 2018.
+
+\bibitem{huang2019}
+E.~Huang, A.~C. Doherty, and S.~Flammia.
+\newblock {Performance of quantum error correction with coherent errors}.
+\newblock {\em Phys. Rev. A}, 99:022313, 2019.
+
+\bibitem{iverson2020}
+J.~K. Iverson and J.~Preskill.
+\newblock {Coherence in logical quantum channels}.
+\newblock {\em New J. Phys.}, 22:073066, 2020.
+
+\bibitem{chamberland2020}
+C.~Chamberland and K.~Noh.
+\newblock {Very low overhead fault-tolerant magic state preparation using
+  redundant ancilla encoding and flag qubits}.
+\newblock 2020.
+\newblock arXiv:2003.03049.
+
 \bibitem{litinski2019}
 D.~Litinski.
 \newblock {Magic state distillation: not as costly as you think}.

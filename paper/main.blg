@@ -3,44 +3,51 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: unsrt.bst
 Database file #1: refs.bib
-You've used 18 entries,
+Repeated entry---line 169 of file refs.bib
+ : @misc{hines2026beyond
+ :                      ,
+I'm skipping whatever remains of this entry
+Warning--empty journal in greenbaum2017
+Warning--empty journal in chamberland2020
+You've used 23 entries,
             1791 wiz_defined-function locations,
-            530 strings with 5977 characters,
-and the built_in function-call counts, 3063 in all, are:
-= -- 219
-> -- 198
+            558 strings with 6636 characters,
+and the built_in function-call counts, 4015 in all, are:
+= -- 298
+> -- 247
 < -- 0
-+ -- 73
-- -- 55
-* -- 139
-:= -- 508
-add.period$ -- 54
-call.type$ -- 18
-change.case$ -- 18
++ -- 91
+- -- 68
+* -- 195
+:= -- 674
+add.period$ -- 71
+call.type$ -- 23
+change.case$ -- 23
 chr.to.int$ -- 0
-cite$ -- 18
-duplicate$ -- 106
-empty$ -- 333
-format.name$ -- 55
-if$ -- 681
+cite$ -- 25
+duplicate$ -- 149
+empty$ -- 423
+format.name$ -- 68
+if$ -- 886
 int.to.chr$ -- 0
-int.to.str$ -- 18
-missing$ -- 4
-newline$ -- 93
-num.names$ -- 18
-pop$ -- 102
+int.to.str$ -- 23
+missing$ -- 9
+newline$ -- 120
+num.names$ -- 23
+pop$ -- 113
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 58
+skip$ -- 76
 stack$ -- 0
-substring$ -- 48
-swap$ -- 18
+substring$ -- 90
+swap$ -- 21
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
-warning$ -- 0
-while$ -- 22
-width$ -- 20
-write$ -- 186
+warning$ -- 2
+while$ -- 30
+width$ -- 25
+write$ -- 241
+(There was 1 error message)

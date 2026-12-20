@@ -47,6 +47,12 @@ R.~Li, K.~Zheng, Y.~Zhang, H.~Lou, S.~Ying, K.~Liu, and X.~Sun.
   quantum circuits}, 2025.
 \newblock arXiv:2512.23037.
 
+\bibitem{wang2026magna}
+Y.~Wang and Y.~Gu.
+\newblock {Magna: simulating magic state factories as cheaply as Clifford
+  circuits}, 2026.
+\newblock arXiv:2610.22315.
+
 \bibitem{greenbaum2017}
 D.~Greenbaum and Z.~Dutton.
 \newblock {Modeling coherent errors in quantum error correction}, 2017.

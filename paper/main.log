@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  20 DEC 2026 14:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  20 DEC 2026 14:46
 entering extended mode
 **main.tex
 (./main.tex
@@ -592,20 +592,20 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 77.
 
-<figures/fig_T_gate.pdf, id=187, 476.98201pt x 195.129pt>
+<figures/fig_T_gate.pdf, id=190, 476.98201pt x 195.129pt>
 File: figures/fig_T_gate.pdf Graphic file (type pdf)
 <use figures/fig_T_gate.pdf>
 Package pdftex.def Info: figures/fig_T_gate.pdf  used on input line 80.
 (pdftex.def)             Requested size: 452.9679pt x 185.30896pt.
 [5{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc} <./figures/fig_T_gate.pdf
 >] [6] [7]
-<figures/fig_two_qubit.pdf, id=298, 476.98201pt x 195.129pt>
+<figures/fig_two_qubit.pdf, id=301, 476.98201pt x 195.129pt>
 File: figures/fig_two_qubit.pdf Graphic file (type pdf)
 <use figures/fig_two_qubit.pdf>
 Package pdftex.def Info: figures/fig_two_qubit.pdf  used on input line 159.
 (pdftex.def)             Requested size: 452.9679pt x 185.30896pt.
  [8 <./figures/fig_two_qubit.pdf>]
-<figures/fig_interference.pdf, id=379, 303.534pt x 187.902pt>
+<figures/fig_interference.pdf, id=383, 303.534pt x 187.902pt>
 File: figures/fig_interference.pdf Graphic file (type pdf)
 <use figures/fig_interference.pdf>
 Package pdftex.def Info: figures/fig_interference.pdf  used on input line 183.
@@ -628,17 +628,21 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 204.
 
+[10]
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
 210.
-(/usr/share/texmf/tex/latex/lm/ot1lmss.fd
+ (/usr/share/texmf/tex/latex/lm/ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [10] [11] [12] [13] [14] [15]
-(./main.bbl [16]) [17] (./main.aux)
+ [11]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[12] [13] [14] [15] (./main.bbl [16]) [17] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -647,13 +651,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: DA3CEC88E01A74A389276DBA169F9D23;3648.
  ) 
 Here is how much of TeX's memory you used:
- 14313 strings out of 476106
- 226653 string characters out of 5793933
- 1942975 words of memory out of 5000000
- 35759 multiletter control sequences out of 15000+600000
- 644930 words of font info for 225 fonts, out of 8000000 for 9000
+ 14319 strings out of 476106
+ 226759 string characters out of 5793933
+ 1943975 words of memory out of 5000000
+ 35761 multiletter control sequences out of 15000+600000
+ 645013 words of font info for 226 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,12n,79p,2304b,577s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,2304b,579s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></u
 sr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/p
@@ -669,10 +673,10 @@ exmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lm
 sy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texlive/
 texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (17 pages, 484206 bytes).
+Output written on main.pdf (17 pages, 485163 bytes).
 PDF statistics:
- 630 PDF objects out of 1000 (max. 8388607)
- 427 compressed objects within 5 object streams
- 94 named destinations out of 1000 (max. 500000)
+ 634 PDF objects out of 1000 (max. 8388607)
+ 431 compressed objects within 5 object streams
+ 96 named destinations out of 1000 (max. 500000)
  46248 words of extra memory for PDF output out of 51595 (max. 10000000)
 

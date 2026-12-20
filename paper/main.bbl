@@ -49,8 +49,7 @@ R.~Li, K.~Zheng, Y.~Zhang, H.~Lou, S.~Ying, K.~Liu, and X.~Sun.
 
 \bibitem{greenbaum2017}
 D.~Greenbaum and Z.~Dutton.
-\newblock {Modeling coherent errors in quantum error correction}.
-\newblock 2017.
+\newblock {Modeling coherent errors in quantum error correction}, 2017.
 \newblock arXiv:1612.03908.
 
 \bibitem{bravyi2018coherent}
@@ -68,11 +67,20 @@ J.~K. Iverson and J.~Preskill.
 \newblock {Coherence in logical quantum channels}.
 \newblock {\em New J. Phys.}, 22:073066, 2020.
 
+\bibitem{balada2026limits}
+L.~{Balada Gaggioli} and J.~Mare{\v c}ek.
+\newblock {The limits of magic-state cultivation}, 2026.
+\newblock arXiv:2611.24852.
+
+\bibitem{moussa2026recursive}
+J.~E. Moussa.
+\newblock {Recursive magic state distillation on the surface code}, 2026.
+\newblock arXiv:2603.05409.
+
 \bibitem{chamberland2020}
 C.~Chamberland and K.~Noh.
 \newblock {Very low overhead fault-tolerant magic state preparation using
-  redundant ancilla encoding and flag qubits}.
-\newblock 2020.
+  redundant ancilla encoding and flag qubits}, 2020.
 \newblock arXiv:2003.03049.
 
 \bibitem{litinski2019}

@@ -1,0 +1,12 @@
+{
+ "T": 53,
+ "rank_detectors": 14,
+ "dim_KD": 39,
+ "dim_Ks": 37,
+ "classes": 4,
+ "flip_in_Ks": true,
+ "tests": 28120,
+ "failures": 0,
+ "examples": [],
+ "sign_property_holds": true
+}

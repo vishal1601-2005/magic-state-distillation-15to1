@@ -1,0 +1,13 @@
+{
+ "T_positions": 15,
+ "qubits_deferred": 48,
+ "rank_detector_signatures": 4,
+ "kernel_dim": 11,
+ "checks": {
+  "evaluated": 3066,
+  "failures": 0,
+  "first_failures": []
+ },
+ "sign_property_holds": true,
+ "observable_flip_bit_independent_of_detectors": true
+}

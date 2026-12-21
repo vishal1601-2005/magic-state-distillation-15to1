@@ -128,3 +128,15 @@ Real-T and S-proxy Z_cZ_t agree per fault (`results/check_T_vs_S.json`) and in t
 
 ## Review round 6
 `scripts/classify_logical_action.py`: all 481 failing (fault, ZZ pair) sets of the CX circuit act as Z_L (ratio of T to S error mass exactly 1; none X_L/Y_L), which explains the identity of the real-T and S-proxy Z_cZ_t coefficients. Sec. 4.13 split into "Comparison with Hou and Ravi" and "Operator dependence".
+
+## Distance-five sign check (exploratory, not in the paper)
+
+`scripts/kernel_phase_dN.py` and `scripts/kernel_phase_dN_records.py` test the sign property of undetected T-gate Z insertions by Pauli algebra on the
+deferred-measurement stabiliser state (no state vector), for any distance. Results (CZ circuits, S proxy):
+- d=3: detector rank 4, kernel dimension 11, sign property holds (3066 strict checks, 2640 record-resolved checks).
+- d=5: 53 T positions, detector rank 14 (15 with the observable), kernel dimension 39. The strict two-class property fails (2631 of 3780 checks have zero expectation,
+  i.e. those terms leave a different state): consistent with the failed two-class formula in `floor_macwilliams.py`.
+  Record-resolved: the subgroup K_s of terms that act as the identity or as a fixed logical flip on psi has dimension 37 (index 4 in the kernel), and the sign
+  property holds on all of it (28120 checks on 40 cosets: basis and all pair sums, which suffices because the sign is a quadratic form).
+  A single sign flip at one T position is detected (negative control: 1480 to 8680 failures), so the test is sensitive to signs.
+- Open: the four classes of K_D/K_s interfere record by record, so the d=5 closed form needs the cross-class terms (16 records, dual code of dimension 16 for K_s).

@@ -1,0 +1,44 @@
+{
+ "T_positions": 53,
+ "qubits_deferred": 230,
+ "rank_detector_signatures": 14,
+ "kernel_dim": 39,
+ "checks": {
+  "evaluated": 3780,
+  "failures": 2631,
+  "first_failures": [
+   [
+    "basis",
+    "0b10001001011000000100001010",
+    0,
+    "(1+0j)"
+   ],
+   [
+    "basis",
+    "0b10001000001011000000100001010",
+    0,
+    "(1+0j)"
+   ],
+   [
+    "basis",
+    "0b1000001101001101000000100001010",
+    0,
+    "(1+0j)"
+   ],
+   [
+    "basis",
+    "0b10100000100001101000000000000000",
+    0,
+    "(1+0j)"
+   ],
+   [
+    "basis",
+    "0b100100000010000110000000100001010",
+    0,
+    "(1+0j)"
+   ]
+  ]
+ },
+ "sign_property_holds": false,
+ "observable_flip_bit_independent_of_detectors": true
+}

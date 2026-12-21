@@ -13,7 +13,7 @@ import sys, json, itertools, random, stim
 SEQ = {"C_XYZ": ["S_DAG", "MARK", "H"], "C_ZYX": ["H", "S", "MARK"], "SQRT_X_DAG": ["H", "S_DAG", "MARK", "H"]}
 
 
-def deferred(path):
+def deferred(path, skip_logical_product=False):
     src = stim.Circuit.from_file(path).flattened().without_noise()
     qmap = {}
     nq = [0]
@@ -63,8 +63,11 @@ def deferred(path):
                     cur = [t]
                 glue = False
             if cur: prods.append(cur)
-            for pr in prods:
+            for pi, pr in enumerate(prods):
                 a = fresh()
+                if skip_logical_product and pi == 0 and not any(getattr(x, '_done', False) for x in []):
+                    for t in pr: m(t.value)
+                    anc.append(a); continue
                 for t in pr:
                     q = m(t.value)
                     if t.is_x_target: out.append("H", [q])

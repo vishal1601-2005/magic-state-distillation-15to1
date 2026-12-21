@@ -140,3 +140,12 @@ deferred-measurement stabiliser state (no state vector), for any distance. Resul
   property holds on all of it (28120 checks on 40 cosets: basis and all pair sums, which suffices because the sign is a quadratic form).
   A single sign flip at one T position is detected (negative control: 1480 to 8680 failures), so the test is sensitive to signs.
 - Open: the four classes of K_D/K_s interfere record by record, so the d=5 closed form needs the cross-class terms (16 records, dual code of dimension 16 for K_s).
+
+### Record-resolved exact T-gate floor (`scripts/floor_exact_records.py`, exploratory, not in the paper)
+With the logical-Y product left unmeasured (as in `Sim`), every undetected Z-insertion set M satisfies P_M psi = Z_{S1(M)} P_*^{f(M)} psi exactly (S1 a set of record bits,
+f the logical-flip bit, eps = +1; character tests on all basis pairs and 2000 random sets, d=3 and d=5). The accepted state therefore reduces, per measurement record, to
+MacWilliams sums over the dual code (2^14 words at d=5). Three independent computations of the norm of a restricted sum agree to 1e-12 (stabiliser-expectation Gram matrix,
+class formula, MacWilliams). d=3 reproduces the paper (eps = 1.2241e-9 at delta=0.02, twirl 3.5007e-11, ratio 34.97).
+d=5 weight enumerator of the undetected sets: f=0 only even weights (348 of weight 4), f=1 only odd weights (1241 of weight 5), matching the Stim count of 1241.
+Unresolved: for the circuit file as given (S -> T, S_DAG -> T_DAG, 53 positions) the exact result at d=5 has (i) noiseless acceptance 1/4 (uniform over the 16 records, ideal T direction in each)
+and (ii) eps = 1225/64 delta^6, identical to d=3, against the twirl's delta^10. Neither is explained; do not use before the circuit mapping is checked against the published T circuit.

@@ -13,7 +13,7 @@ import sys, json, itertools, random, stim
 SEQ = {"C_XYZ": ["S_DAG", "MARK", "H"], "C_ZYX": ["H", "S", "MARK"], "SQRT_X_DAG": ["H", "S_DAG", "MARK", "H"]}
 
 
-def deferred(path, skip_logical_product=False):
+def deferred(path, skip_logical_product=False, frame_fix=False):
     src = stim.Circuit.from_file(path).flattened().without_noise()
     qmap = {}
     nq = [0]
@@ -27,6 +27,22 @@ def deferred(path, skip_logical_product=False):
         return qmap[q]
 
     out = stim.Circuit()
+    tsim = stim.TableauSimulator(); tsim.set_num_qubits(src.num_qubits + 1)
+    fixes = []
+    def pstr(pairs):
+        p = stim.PauliString(src.num_qubits + 1)
+        for letter, q in pairs: p[q] = {"X": 1, "Y": 2, "Z": 3}[letter]
+        return p
+    def correction(a, pairs):
+        # if the measurement of this Pauli product is random, flip a stabiliser element that anticommutes with it when the (deferred) outcome bit is 1
+        Q = pstr(pairs)
+        if tsim.peek_observable_expectation(Q) != 0: return
+        for g in tsim.canonical_stabilizers():
+            if not g.commutes(Q):
+                for q in range(len(g)):
+                    l = g[q]
+                    if l: out.append({1: "CX", 2: "CY", 3: "CZ"}[l], [a, m(q)])
+                fixes.append(len(anc)); return
     marks = []  # (instruction index in `out` at which Z is inserted, qubit)
     anc = []    # ancilla qubit of each measurement record
     dets, obs = [], []
@@ -34,6 +50,8 @@ def deferred(path, skip_logical_product=False):
         n = inst.name
         ts = inst.targets_copy()
         if n in ("TICK", "QUBIT_COORDS"): continue
+        if frame_fix and n in ("R", "RX", "H", "S", "S_DAG", "CZ", "CX", "SQRT_X") + tuple(SEQ):
+            c1 = stim.Circuit(); c1.append(n, [t.value for t in ts]); tsim.do(c1)
         if n == "R":
             for t in ts: qmap[t.value] = fresh()
         elif n == "RX":
@@ -50,9 +68,13 @@ def deferred(path, skip_logical_product=False):
         elif n == "M":
             for t in ts:
                 a = fresh(); out.append("CX", [m(t.value), a]); anc.append(a)
+                if frame_fix:
+                    correction(a, [("Z", t.value)]); c1 = stim.Circuit(); c1.append("M", [t.value]); tsim.do(c1)
         elif n == "MX":
             for t in ts:
                 a = fresh(); q = m(t.value); out.append("H", [q]); out.append("CX", [q, a]); out.append("H", [q]); anc.append(a)
+                if frame_fix:
+                    correction(a, [("X", t.value)]); c1 = stim.Circuit(); c1.append("MX", [t.value]); tsim.do(c1)
         elif n == "MPP":
             prods, cur, glue = [], [], False
             for t in ts:
@@ -76,6 +98,14 @@ def deferred(path, skip_logical_product=False):
                     if t.is_x_target: out.append("H", [q])
                     elif t.is_y_target: out.append("H_YZ", [q])
                 anc.append(a)
+                if frame_fix:
+                    pairs = [("XYZ"[0 if t.is_x_target else 1 if t.is_y_target else 2], t.value) for t in pr]
+                    correction(a, pairs)
+                    c1 = stim.Circuit(); tg = []
+                    for i, (l, q0) in enumerate(pairs):
+                        if i: tg.append(stim.target_combiner())
+                        tg.append({"X": stim.target_x, "Y": stim.target_y, "Z": stim.target_z}[l](q0))
+                    c1.append("MPP", tg); tsim.do(c1)
         elif n == "DETECTOR":
             dets.append([anc[len(anc) + t.value] for t in ts])
         elif n == "OBSERVABLE_INCLUDE":

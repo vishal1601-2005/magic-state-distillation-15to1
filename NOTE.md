@@ -149,3 +149,14 @@ class formula, MacWilliams). d=3 reproduces the paper (eps = 1.2241e-9 at delta=
 d=5 weight enumerator of the undetected sets: f=0 only even weights (348 of weight 4), f=1 only odd weights (1241 of weight 5), matching the Stim count of 1241.
 Unresolved: for the circuit file as given (S -> T, S_DAG -> T_DAG, 53 positions) the exact result at d=5 has (i) noiseless acceptance 1/4 (uniform over the 16 records, ideal T direction in each)
 and (ii) eps = 1225/64 delta^6, identical to d=3, against the twirl's delta^10. Neither is explained; do not use before the circuit mapping is checked against the published T circuit.
+
+## Distance five: Pauli-frame correction (exploratory)
+
+`deferred(..., frame_fix=True)` adds, after each random measurement, a controlled stabiliser element that anticommutes with the measured product (Clifford-only), following the correction missing after the d=3 -> d=5 growth (Gidney et al., arXiv:2409.17595, Sec. 2.6; arXiv:2512.23037). With `FRAME_FIX=1`, `floor_exact_records.py` on the d=5 Yproxy file gives:
+
+- no random record bits (before: 4); character tests pass (2666, 0 failures); detector rank 16, dim K_D = 37;
+- noiseless acceptance 0.1200 (not 1);
+- with T/T-dagger orientation as given: exact eps ~ delta^10 (1.36e-11 at 0.04, 1.38e-8 at 0.08), twirl ~ delta^10, ratio ~ 2.3e3;
+- flipping the orientation at positions 42 and 23 raises acceptance to 0.41 (greedy ascent finds nothing further) but gives eps ~ delta^4, i.e. the noiseless record state is then not the target state.
+
+Acceptance below 1 means the T circuit still fails its own checks at zero noise, so these d=5 numbers are not yet a statement about cultivation. Open: the correct T/T-dagger assignment and H_XY sign convention at the growth step.

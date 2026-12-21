@@ -45,7 +45,7 @@ class Elim:
         return vec, combo
 
 def setup(path):
-    circ, marks, dets, obs, N = K.deferred(path, skip_logical_product=True)
+    circ, marks, dets, obs, N = K.deferred(path, skip_logical_product=True, frame_fix=bool(__import__('os').environ.get('FRAME_FIX')))
     NT = len(marks); types = build(path)
     assert len(types) == NT
     P = [stim.Tableau.from_circuit(circ[i:] + stim.Circuit("I %d" % (N - 1)))(_z(N, q)) for i, q in marks]
@@ -179,8 +179,11 @@ def records(S, star):
     for v, _ in el.rows: span = span + [w ^ v for w in span]
     return ref, sorted(set(span)), el
 
-def evaluate(path, deltas, rec_limit=64):
-    S, KD, fl, S1s, eps, star, info = analyse(path)
+_CACHE = {}
+def evaluate(path, deltas, rec_limit=64, flip=()):
+    if path not in _CACHE: _CACHE[path] = analyse(path)
+    S, KD, fl, S1s, eps, star, info = _CACHE[path]
+    S = dict(S); S['types'] = [t ^ (i in flip) for i, t in enumerate(S['types'])]
     assert info["character_failures"] == 0 and set(eps) == {1}
     NT, N, anc = S["NT"], S["N"], S["anc"]
     f_t, sig_t = per_position(S, KD, fl, S1s)

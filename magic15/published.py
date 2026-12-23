@@ -102,7 +102,7 @@ class Sim:
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
         self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}
         self.mpp_index = next(i for i, o in enumerate(self.ops) if o[0] == "MPP")
-        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzmask = None; self.zzkind = "ZX"; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
+        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzmask = None; self.zzscale = {}; self.zzkind = "ZX"; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
         self.phase["T"] = OMEGA * np.exp(1j * t_err[0]); self.phase["TD"] = np.conj(OMEGA) * np.exp(1j * t_err[1])
 
     # ---- gates on a flat state of shape (2**NQ,)
@@ -155,13 +155,13 @@ class Sim:
                             if code: self._pauli(psi, code, q)
                 elif k == "CZ":
                     self._cz(psi, o[1], o[2])
-                    if self.zz and (self.zzmask is None or i in self.zzmask): self._zz_rot(psi, o[1], o[2], self.zz)   # coherent over-rotation exp(-i zz/2 Z_a Z_b)
+                    if self.zz and (self.zzmask is None or i in self.zzmask): self._zz_rot(psi, o[1], o[2], self.zz * self.zzscale.get(i, 1.0))   # coherent over-rotation exp(-i zz/2 Z_a Z_b); zzscale gives gate-to-gate factors
                     if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 3, o[2])   # twirl: Z_a Z_b fault
                 elif k == "CX":
                     self._cx(psi, o[1], o[2])
                     if self.zz and (self.zzmask is None or i in self.zzmask):
-                        if self.zzkind == "ZZ": self._zz_rot(psi, o[1], o[2], self.zz)   # exp(-i zz/2 Z_c Z_t) after the CX = R_Z(zz) on the target before it
-                        else: self._zx_rot(psi, o[1], o[2], self.zz)   # coherent over-rotation exp(-i zz/2 Z_c X_t) of the CZ-native gate
+                        if self.zzkind == "ZZ": self._zz_rot(psi, o[1], o[2], self.zz * self.zzscale.get(i, 1.0))   # exp(-i zz/2 Z_c Z_t) after the CX = R_Z(zz) on the target before it
+                        else: self._zx_rot(psi, o[1], o[2], self.zz * self.zzscale.get(i, 1.0))   # coherent over-rotation exp(-i zz/2 Z_c X_t) of the CZ-native gate
                     if i in self.zzins: self._pauli(psi, 3, o[1]); self._pauli(psi, 3 if self.zzkind == "ZZ" else 1, o[2])   # twirl of that rotation: Z_c Z_t or Z_c X_t fault
                 elif k == "H": self._h(psi, o[1])
                 elif k in ("T", "TD", "S", "S_DAG"):

@@ -1,0 +1,34 @@
+{
+ "pauli_single": {
+  "max_abs_diff_accepted": 0.0,
+  "n": 150,
+  "max_rel_diff_accepted": 0.0,
+  "max_rel_diff_error_mass_where_gt_1e12": 0.0,
+  "summed_abs_diff_error": 0.0,
+  "summed_error": -7.327471962526035e-15
+ },
+ "pauli_pairs": {
+  "max_abs_diff_accepted": 0.0,
+  "n": 150,
+  "max_rel_diff_accepted": 0.0,
+  "max_rel_diff_error_mass_where_gt_1e12": 0.0,
+  "summed_abs_diff_error": 0.0,
+  "summed_error": -1.998401444325282e-15
+ },
+ "T_single": {
+  "max_abs_diff_accepted": 0.0,
+  "n": 40,
+  "max_rel_diff_accepted": 0.0,
+  "max_rel_diff_error_mass_where_gt_1e12": 0.0,
+  "summed_abs_diff_error": 0.0,
+  "summed_error": 5.003797873143642e-07
+ },
+ "ZX_single": {
+  "max_abs_diff_accepted": 9.527652164151026e-13,
+  "n": 40,
+  "max_rel_diff_accepted": 1.0,
+  "max_rel_diff_error_mass_where_gt_1e12": 0.0,
+  "summed_abs_diff_error": 2.4871247109190777e-13,
+  "summed_error": 1.4892798212542815e-07
+ }
+}

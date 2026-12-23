@@ -1,0 +1,119 @@
+[
+ {
+  "kind": "grid",
+  "delta": 0.02,
+  "theta_over_pi": 0.02,
+  "exact": 8.076252113398317e-08,
+  "fitted": 8.060068087455448e-08,
+  "ratio": 0.9979960969871136,
+  "grid_value": 8.076252113398317e-08
+ },
+ {
+  "kind": "grid",
+  "delta": 0.01,
+  "theta_over_pi": 0.01,
+  "exact": 1.3498397559199123e-09,
+  "fitted": 1.3465245663418162e-09,
+  "ratio": 0.9975440124921815,
+  "grid_value": 1.3498397559199123e-09
+ },
+ {
+  "kind": "grid",
+  "delta": 0.005,
+  "theta_over_pi": 0.0025,
+  "exact": 2.510101778886607e-12,
+  "fitted": 2.509633677093577e-12,
+  "ratio": 0.9998135128236763,
+  "grid_value": 2.510101778886607e-12
+ },
+ {
+  "kind": "interior",
+  "delta": 0.015,
+  "theta_over_pi": 0.0075,
+  "exact": 1.8044425351796428e-09,
+  "fitted": 1.7970749371802281e-09,
+  "ratio": 0.995916967231832,
+  "grid_value": null
+ },
+ {
+  "kind": "interior",
+  "delta": 0.03,
+  "theta_over_pi": 0.015,
+  "exact": 1.1228447842205577e-07,
+  "fitted": 1.1190881088157745e-07,
+  "ratio": 0.9966543235026104,
+  "grid_value": null
+ },
+ {
+  "kind": "interior",
+  "delta": 0.0075,
+  "theta_over_pi": 0.015,
+  "exact": 2.8674651017277465e-09,
+  "fitted": 2.871424610733505e-09,
+  "ratio": 1.0013808394750376,
+  "grid_value": null
+ },
+ {
+  "kind": "interior",
+  "delta": 0.025,
+  "theta_over_pi": 0.005,
+  "exact": 7.902653029584113e-09,
+  "fitted": 7.91223017222608e-09,
+  "ratio": 1.0012118895522952,
+  "grid_value": null
+ },
+ {
+  "kind": "outside",
+  "delta": 0.06,
+  "theta_over_pi": 0.02,
+  "exact": 2.86402937543221e-06,
+  "fitted": 2.915889043392336e-06,
+  "ratio": 1.0181072402416613,
+  "grid_value": null
+ },
+ {
+  "kind": "outside",
+  "delta": 0.03,
+  "theta_over_pi": 0.03,
+  "exact": 8.469405482457029e-07,
+  "fitted": 8.560730217807512e-07,
+  "ratio": 1.0107828979896696,
+  "grid_value": null
+ },
+ {
+  "kind": "outside",
+  "delta": 0.04,
+  "theta_over_pi": 0.04,
+  "exact": 4.310042052650351e-06,
+  "fitted": 4.469972567484004e-06,
+  "ratio": 1.0371064859414323,
+  "grid_value": null
+ },
+ {
+  "kind": "outside",
+  "delta": 0.02,
+  "theta_over_pi": 0.001,
+  "exact": 1.2708161196235332e-09,
+  "fitted": 1.2718186414126584e-09,
+  "ratio": 1.0007888802901101,
+  "grid_value": null
+ },
+ {
+  "kind": "outside",
+  "delta": 0.002,
+  "theta_over_pi": 0.02,
+  "exact": 2.5824788585250625e-10,
+  "fitted": 2.2328212307723956e-10,
+  "ratio": 0.8646038760013828,
+  "grid_value": null
+ },
+ {
+  "kind": "outside",
+  "delta": 0.08,
+  "theta_over_pi": 0.04,
+  "exact": 3.44436380254933e-05,
+  "fitted": 3.6555508607223996e-05,
+  "ratio": 1.06131380721652,
+  "grid_value": null
+ }
+]

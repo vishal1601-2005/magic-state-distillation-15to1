@@ -44,3 +44,34 @@ b.bar(range(5), cnt, width=0.6, color=BLUE); b.set_xticks(range(5)); b.set_xtick
 for i, v in enumerate(cnt): b.text(i, v + 2, str(v), ha="center", fontsize=8)
 fig.tight_layout(); fig.savefig("paper/figures/fig_interference.pdf"); plt.close(fig)
 print("ok", cnt, len(nz))
+
+# ---- Fig. circuit: where each error acts (CX circuit, real T) ----
+def fig_circuit():
+    import stim
+    c = stim.Circuit.from_file("testdata/gidney_d3_unitary_inject_cultivate_p0.001_Yproxy.stim").flattened().without_noise()
+    layer = 0; cx = {}; tg = {}; ms = {}; dt = {}
+    nrec = 0
+    for inst in c:
+        n = inst.name
+        if n == "TICK": layer += 1; continue
+        if n == "CX": cx[layer] = cx.get(layer, 0) + len(inst.targets_copy()) // 2
+        elif n in ("S", "S_DAG", "C_XYZ", "C_ZYX", "SQRT_X_DAG"): tg[layer] = tg.get(layer, 0) + len(inst.targets_copy())
+        elif n in ("M", "MX", "MPP", "MR", "MRX"): ms[layer] = ms.get(layer, 0) + inst.num_measurements
+        elif n == "DETECTOR": dt[layer] = dt.get(layer, 0) + 1
+    L = layer + 1
+    fig, ax = plt.subplots(figsize=(7.0, 2.6))
+    rows = [("CX gates", cx, "#1f77b4"), ("$T$ gates", tg, "#d62728"), ("measurements", ms, "#2ca02c"), ("detectors", dt, "#7f7f7f")]
+    for k, (name, d, col) in enumerate(rows):
+        y = len(rows) - 1 - k
+        for l, v in d.items():
+            ax.scatter([l], [y], s=18 + 14 * v, color=col, alpha=0.85, lw=0)
+        ax.text(-1.0, y, name, ha="right", va="center", fontsize=8)
+    # stages
+    tl = sorted(tg); stages = [("injection", tl[0]), ("enter check ($7\\,T$)", tl[1]), ("leave check ($7\\,T$)", tl[-1])]
+    for nm, l in stages: ax.axvline(l, color="k", lw=0.5, ls=":"); ax.text(l, len(rows) - 0.35, nm, ha="center", fontsize=7)
+    ax.set_xlim(-1.5, L); ax.set_ylim(-0.6, len(rows) + 0.1); ax.set_yticks([]); ax.set_xlabel("time layer")
+    ax.set_title("Where the errors act. Depolarising noise at every location; $T$ rotation $\\delta$ on each $T$ gate (15);\n"
+                 "rotation $\\theta$ after each CX (81). Marker area grows with the number of gates in a layer.", fontsize=7.5)
+    for sp in ("left", "right", "top"): ax.spines[sp].set_visible(False)
+    fig.subplots_adjust(left=0.13, right=0.99, bottom=0.2, top=0.82); fig.savefig("paper/figures/fig_circuit.pdf"); plt.close(fig)
+fig_circuit()

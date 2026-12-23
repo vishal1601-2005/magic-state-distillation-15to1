@@ -102,7 +102,7 @@ class Sim:
         for d in self.dets: self.det_at.setdefault(max(d), []).append(d)
         self.phase = {"T": OMEGA, "TD": np.conj(OMEGA), "S": 1j, "S_DAG": -1j}
         self.mpp_index = next(i for i, o in enumerate(self.ops) if o[0] == "MPP")
-        self.collect = None; self.eps = 1e-13; self.zz = 0.0; self.zzmask = None; self.zzscale = {}; self.zzkind = "ZX"; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
+        self.collect = None; self.tag_resets = False; self.eps = 1e-13; self.zz = 0.0; self.zzmask = None; self.zzscale = {}; self.zzkind = "ZX"; self.zzins = frozenset(); self.zins = frozenset(); self.ideal = None; self.ideal = self._ideal()          # ideal reference always uses perfect gates
         self.phase["T"] = OMEGA * np.exp(1j * t_err[0]); self.phase["TD"] = np.conj(OMEGA) * np.exp(1j * t_err[1])
 
     # ---- gates on a flat state of shape (2**NQ,)
@@ -143,9 +143,9 @@ class Sim:
         """Exact. faults: {op index: fault code index (0-based into the op's code list; for a measurement location any value flips the record)}.
         Returns (accepted mass, accepted mass x infidelity)."""
         psi0 = np.zeros(2 ** NQ, complex); psi0[0] = 1.0
-        stack = [(0, psi0, ())]; acc = inf = 0.0; ops = self.ops
+        stack = [(0, psi0, (), ())]; acc = inf = 0.0; ops = self.ops
         while stack:
-            i, psi, recs = stack.pop(); alive = True
+            i, psi, recs, tg = stack.pop(); alive = True
             while alive and i < len(ops):
                 o = ops[i]; k = o[0]
                 if k == "NF":
@@ -171,7 +171,7 @@ class Sim:
                     q = o[1]; v = self._v(psi, q); m1 = float(np.vdot(v[:, 1, :], v[:, 1, :]).real); m0 = float(np.vdot(v[:, 0, :], v[:, 0, :]).real)
                     outs = [b for b, m in ((0, m0), (1, m1)) if m > self.eps]
                     branches = []
-                    if k == "R" and len(outs) == 2:
+                    if k == "R" and len(outs) == 2 and not self.tag_resets:
                         # reset of a qubit that is unentangled with the rest (e.g. just measured in the X basis): both outcomes leave the SAME state of the
                         # rest, so merge them exactly instead of doubling the number of branches
                         r0, r1 = v[:, 0, :].ravel(), v[:, 1, :].ravel(); ov = abs(np.vdot(r0, r1)) ** 2
@@ -183,21 +183,22 @@ class Sim:
                         if k == "R":
                             if b == 1: v2[:, 0, :] = v2[:, 1, :]
                             v2[:, 1, :] = 0
-                            branches.append((None, p2))
+                            branches.append((None, p2, b))
                         else:
                             v2[:, 1 - b, :] = 0
                             bit = b ^ (1 if (o[2] and i in faults) else 0)
-                            branches.append((bit, p2))
+                            branches.append((bit, p2, None))
                     nxt = []
-                    for bit, p2 in branches:
-                        if bit is None: nxt.append((p2, recs)); continue
+                    for bit, p2, rb in branches:
+                        t2 = tg + (rb,) if (self.tag_resets and rb is not None) else tg
+                        if bit is None: nxt.append((p2, recs, t2)); continue
                         r2 = recs + (bit,); ok = True
                         for d in self.det_at.get(len(r2) - 1, []):
                             if sum(r2[j] for j in d) % 2: ok = False; break
-                        if ok: nxt.append((p2, r2))
+                        if ok: nxt.append((p2, r2, t2))
                     if not nxt: alive = False; break
-                    for p2, r2 in nxt[1:]: stack.append((i + 1, p2, r2))
-                    psi, recs = nxt[0]
+                    for p2, r2, t2 in nxt[1:]: stack.append((i + 1, p2, r2, t2))
+                    psi, recs, tg = nxt[0]
                 elif k == "MPP":
                     prods = o[1]; recs = recs + (0,)                  # product 0 is the logical readout: not measured here (its error is read from the state)
                     branches = [(psi, recs)]
@@ -216,7 +217,7 @@ class Sim:
                         if not branches: break
                     if not branches: alive = False; break
                     for ps, rc in branches:
-                        if self.collect is not None: self.collect.append((rc, ps.copy()))      # accepted leaves (record tuple, unnormalised state) for amplitude-level analysis
+                        if self.collect is not None: self.collect.append((rc + ((2,) + tg if self.tag_resets else ()), ps.copy()))      # accepted leaves (record tuple, unnormalised state) for amplitude-level analysis
                         mass = float(np.vdot(ps, ps).real); f = self._fid(ps) if self.ideal is not None else 1.0
                         acc += mass; inf += mass * (1 - f)
                     alive = False; break

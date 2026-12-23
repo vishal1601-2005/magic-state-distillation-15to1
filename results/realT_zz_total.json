@@ -1,32 +1,32 @@
 {
  "0.0001": {
   "S_proxy": 8.682056811771066,
-  "real_T": 6.774390168615226,
-  "real_T_background_x2": 5.6303978974529105,
+  "real_T": 6.914588553752696,
+  "real_T_background_x2": 5.808305703472938,
   "pauli_background_over_twirl": 0.33377601896629033
  },
  "0.0002": {
   "S_proxy": 7.083213254929174,
-  "real_T": 4.939578160237868,
-  "real_T_background_x2": 3.9211231717511414,
+  "real_T": 5.120519251612903,
+  "real_T_background_x2": 4.115372390467814,
   "pauli_background_over_twirl": 0.552395598688378
  },
  "0.0005": {
   "S_proxy": 4.098412154151267,
-  "real_T": 2.742344855000074,
-  "real_T_background_x2": 2.223010574161667,
+  "real_T": 2.911865890326325,
+  "real_T_background_x2": 2.3824518078969157,
   "pauli_background_over_twirl": 0.8055823091073199
  },
  "0.001": {
   "S_proxy": 2.310437883427719,
-  "real_T": 1.731614268303716,
-  "real_T_background_x2": 1.5189820749321075,
+  "real_T": 1.8454748320553054,
+  "real_T_background_x2": 1.6240518565090691,
   "pauli_background_over_twirl": 0.861091201538838
  },
  "0.002": {
   "S_proxy": 1.397560732601683,
-  "real_T": 1.243389518113035,
-  "real_T_background_x2": 1.1861932550396843,
+  "real_T": 1.2896764004022405,
+  "real_T_background_x2": 1.2278466444353282,
   "pauli_background_over_twirl": 0.8477385252506201
  }
 }

@@ -218,8 +218,10 @@ class Sim:
                     if not branches: alive = False; break
                     for ps, rc in branches:
                         if self.collect is not None: self.collect.append((rc + ((2,) + tg if self.tag_resets else ()), ps.copy()))      # accepted leaves (record tuple, unnormalised state) for amplitude-level analysis
-                        mass = float(np.vdot(ps, ps).real); f = self._fid(ps) if self.ideal is not None else 1.0
-                        acc += mass; inf += mass * (1 - f)
+                        mass = float(np.vdot(ps, ps).real); acc += mass
+                        if self.ideal is None: continue
+                        if getattr(self, "_cap", False): inf += mass * (1 - self._fid(ps))
+                        else: ee = self.err_part(ps); inf += float(np.vdot(ee, ee).real)      # norm of the orthogonal component: no cancellation in mass*(1-f)
                     alive = False; break
                 i += 1
         return acc, inf
@@ -244,7 +246,7 @@ class Sim:
         psi0 = np.zeros(2 ** NQ, complex); psi0[0] = 1.0
         best = []; saved = self._fid; self._fid = lambda ps: (best.append(ps.copy()), 1.0)[1]
         self.ideal = np.zeros(1)                                     # dummy non-None so _fid is used
-        acc, inf = self.run({})
+        self._cap = True; acc, inf = self.run({}); self._cap = False
         self._fid = saved
         assert abs(acc - 1.0) < 1e-9, f"noiseless run must be accepted with certainty, got {acc}"
         ps = max(best, key=lambda s: np.vdot(s, s).real); t = ps.reshape((2,) * NQ); d = self.data_axes; aux = [q for q in range(NQ) if q not in d]

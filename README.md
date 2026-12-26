@@ -1,6 +1,6 @@
 # magic15: exact coherent-error results for magic-state cultivation at distance three
 
-[Paper (PDF)](paper/main.pdf) · [Technical note](NOTE.md) · [Lab notes](docs/LAB_NOTES.md) · MIT licence
+[Paper (PDF)](paper/main.pdf) · [Lab notes](docs/LAB_NOTES.md) · MIT licence
 
 Magic-state protocols are normally simulated with Pauli-twirled noise, while real gates are miscalibrated coherently. This repository computes the difference **exactly**, without sampling, for the distance-three magic-state cultivation circuit of Gidney, Shutty and Jones with real T gates, under coherent over-rotation and depolarising noise of rate p.
 
@@ -35,7 +35,7 @@ The exponents follow from the smallest Pauli-insertion sets that cause an undete
 
 ## Scope and limits
 
-- One code distance, d = 3. Distance five is not computed. The state-vector method does not extend to it, and `NOTE.md` contains exploratory d = 5 work that is **not verified** and is not part of the paper.
+- One code distance, d = 3. Distance five is not computed. The state-vector method does not extend to it.
 - The real-T `Z_c Z_t` total ratio (2.4 to 2.9) is an estimate built from the exact S-proxy result and the real circuit's Pauli background. Computing it exactly needs either third order in p over about 10⁸ fault triples or a 15-qubit density matrix (2³⁰ entries, about 17 GB in double precision). Neither was run.
 - The combined T-gate and two-qubit floor uses a fitted quadratic form. Its corners are exact (G₀₀ = 1225/64, G₂₂ = 1.050), the four other entries are fitted to a 16-point exact grid (residual 0.55 %), and it was validated on held-out points. The full leading-order matrix computed from tagged amplitudes is in `results/amp_floor_G.json`.
 - The same angle is used at every gate of a given type, apart from the gate-variation test in the paper; other noise is Pauli.

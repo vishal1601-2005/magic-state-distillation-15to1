@@ -1,6 +1,6 @@
 # Detailed notes and derivations
 
-*Chronological working notes behind the repository. Where a statement here differs from [NOTE.md](../NOTE.md) or a later section of this file, the later text and NOTE.md are authoritative (several early statements were corrected and the corrections are recorded in place). The project overview is in the [README](../README.md).*
+*Historical working notes. The paper ([paper/main.pdf](../paper/main.pdf)) supersedes them; where they differ, the paper is correct. The project overview is in the [README](../README.md).*
 
 ## Base protocol: 15-to-1 distillation
 
